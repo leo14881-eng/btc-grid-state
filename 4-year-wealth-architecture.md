@@ -13,7 +13,7 @@ Automation budget: ZERO new scheduled tasks.
 This versioned amendment supersedes conflicting historical L1/L2/L3, A/B/C/D/E, 10K daily swing, 20K larger swing, fixed 120K core + 40K swing, historical 45/35/15 allocation, and old grid range references. Historical figures below are not executable allocation instructions.
 
 - Main investment budget: **200,000 USDT = 160,000 USDT BTC unified pool (核心BTC + 波段BTC + 待命USDT; dynamic proportions) + 20,000 USDT Hunter altcoin pool + 20,000 USDT extreme-crash reserve**. Budgets are not verified current balances.
-- BTC Grid: **14,000 USDT separately**, outside the main 200K, hard cap 20,000 USDT. Only state.json is the current configuration source; 72K–86K below is a historical reference, not current settings.
+- BTC Grid: **14,000 USDT separately**, outside the main 200K. This is the only currently authorized Grid funding amount; any increase above 14,000 USDT requires explicit user approval. The historical 20,000 USDT hard ceiling is a guardrail only, not authorization to deploy more capital. Only state.json is the current configuration source; 72K–86K below is a historical reference, not current settings.
 - Crisis/living reserve: **50,000 USD strictly isolated**, excluded from main-investment NAV and investable capital.
 - 核心BTC: governed by valuation and historical drawdowns, with trend controlling pacing; do not casually sell core on ordinary short-term bearish predictions. Historical 0.5 BTC floor is not an automatic veto on independently justified swing actions.
 - 波段BTC: primary KPI is **realized net USDT P&L after fees and reasonable slippage**. BTC quantity, BTC Buy&Hold comparison and missed upside are diagnostics only, never a minimum-profit veto.
@@ -36,7 +36,7 @@ This versioned amendment supersedes conflicting historical L1/L2/L3, A/B/C/D/E, 
 `portfolio-state.json` is the balance/allocation SSOT. Module state files own only their module runtime state. Budgets are caps/mandates, not proof of current cash or NAV.
 
 - **Main investment budget: 200,000 USDT** = **160,000 USDT BTC unified pool** (only three components: **核心BTC / 波段BTC / 待命USDT**, dynamic proportions) + **20,000 USDT Hunter altcoin pool** + **20,000 USDT extreme-crash reserve**.
-- **BTC Grid: 14,000 USDT**, independent of the 200,000 USDT main investment budget. Grid's current configuration is read only from `state.json`; exchange-live balances/status must be separately verified. The 20,000 USDT Grid hard cap remains a ceiling, not an allocation target.
+- **BTC Grid: 14,000 USDT**, independent of the 200,000 USDT main investment budget. 14,000 USDT is the only currently authorized funding amount; any increase requires explicit user approval. The historical 20,000 USDT hard ceiling is a guardrail only, not authorization to deploy additional capital. Grid's current configuration is read only from `state.json`; exchange-live balances/status must be separately verified.
 - **Crisis/living reserve: 50,000 USD**, strictly isolated, non-investable by default and never included in main-investment NAV. It is not the 20,000 USDT extreme-crash reserve.
 - There is no separate 200,000 USD strategic term-deposit layer, no additional 18,425 USDT ordinary dry-powder layer, and no separate Structural/Asymmetric capital pool in the current architecture.
 - 核心BTC is managed by valuation and historical drawdown; trend controls pacing. Ordinary short-term bearishness is not a reason to casually sell 核心BTC.
