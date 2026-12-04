@@ -8935,6 +8935,124 @@
           "source": "https://financecalendar.com/events/2026-12-03/"
         }
       ]
+    },
+    {
+      "day_id": "BTC-DAILY-SWING-2026-12-04",
+      "day_number": 41,
+      "local_date": "2026-12-04",
+      "asset": "BTC",
+      "pair": "BTC/USDT",
+      "venue": "REFERENCE_MARKET_NOT_EXECUTION_VENUE__USER_VENUE_UNKNOWN",
+      "strategy_version": "DAY41_POST_QUANTUM_PANIC_LIQUIDATION_REBOUND__ALLOCATION_GATE_BLOCKED",
+      "plan": {
+        "status": "CONDITIONAL_RESEARCH_ONLY__NO_NEW_CAPITAL_ACTION__DO_NOT_PLACE_ORDER",
+        "report_generated_at": "2026-12-04T08:02:41+07:00",
+        "reference_spot_price_usdt": 52475.3,
+        "reference_spot_time": "2026-12-04T01:09:00+07:00",
+        "quote_source": "CoinGlass BTC market page, source timestamp 2026-12-04 02:09 UTC+8 converted to HCMC; quote is stale at report time and not user's venue",
+        "first_buy_price_usdt": 52500,
+        "first_buy_all_in_budget_usdt": 1000,
+        "first_entry_requires": "No blind order. After market stabilizes, completed 1h close above 52925 pivot, then successful retest/hold of 52500-52900; fresh user-venue book must show persistent bid replenishment and normal spread; 15m and 1h volume must not show renewed sell impulse. Entry remains research-only while allocation gate blocked.",
+        "first_take_profit_price_usdt": 54800,
+        "second_take_profit_price_usdt": 56000,
+        "take_profit_split": [
+          0.5,
+          0.5
+        ],
+        "conditional_add_price_usdt": 49200,
+        "conditional_add_all_in_budget_usdt": 1000,
+        "add_enabled": false,
+        "add_requires": "First tranche user-confirmed filled; a separate flush into 48500-49500 followed by completed 1h reclaim above 49000 and successful retest; two fresh user-venue spot books confirm absorption; OI flat/falling after flush and funding not rising; no fresh protocol/security evidence showing compromise of BTC signing or consensus.",
+        "cancel_unfilled_if": "Any new low below 50713 followed by failure to reclaim 52000; completed 1h close below 49000; price reclaims 56000 and holds before entry (do not chase); spot bid depth withdrawn/spread abnormal; new confirmed cryptographic exploit or material exchange/custody incident; data stale; account/cooldown/open-order/fee reconciliation still blocked. Hard expiry end of local day; user alone cancels any real order.",
+        "pause_add_if": "Fresh low below 48500 without 1h reclaim 49000; spot sells accelerate while OI expands; persistent funding/long crowding rises; bid depth disappears; new verifiable cryptographic compromise or systemic exchange liquidity event.",
+        "costs": {
+          "buy_fee_per_side_fraction": 0.001,
+          "sell_fee_per_side_fraction": 0.001,
+          "buy_adverse_slippage_fraction": 0.0004,
+          "sell_adverse_slippage_fraction": 0.0004,
+          "total_adverse_cost_per_side_fraction": 0.0014,
+          "budget_includes_buy_side_costs": true,
+          "actual_fee_tier": "UNKNOWN"
+        },
+        "modeled_outcomes": {
+          "first_only": {
+            "capital_usdt": 1000,
+            "bought_btc_approx": 0.01902098966209212,
+            "tp1_all_net_usdt": 40.89,
+            "tp2_all_net_usdt": 63.68,
+            "split_50_50_net_usdt": 52.29,
+            "stress_50000_net_usdt": -50.28,
+            "stress_49000_net_usdt": -69.28,
+            "stress_47500_net_usdt": -97.77
+          },
+          "first_plus_independent_add": {
+            "capital_usdt": 2000,
+            "bought_btc_approx": 0.039317777411275776,
+            "weighted_average_entry_usdt": 50850,
+            "split_50_50_net_usdt": 175.16,
+            "stress_49000_net_usdt": -76.13,
+            "stress_47500_net_usdt": -135.02
+          }
+        },
+        "probability_weighted_expected_net_usdt": null,
+        "probability_weighted_expected_net_status": "UNKNOWN__NO_VERIFIED_CLOSED_SWING_SAMPLE_AND_USER_VENUE_BOOK_DEPTH_UNVERIFIED",
+        "executable": false,
+        "automatic_order_placement": false,
+        "order_cancellation_placed": false,
+        "funding": "160K_BTC_UNIFIED_POOL_STANDBY_USDT__FREE_BALANCE_UNKNOWN__ALLOCATION_GATE_BLOCKED",
+        "core_action": "HOLD__NO_ORDINARY_SHORT_TERM_CORE_SELL",
+        "portfolio_model_if_first_only": "Core BTC unchanged; theoretical swing BTC increases by approximately 0.01903 BTC; standby USDT decreases by 1000U; absolute component balances UNKNOWN.",
+        "portfolio_model_if_both": "Core BTC unchanged; theoretical swing BTC increases by approximately 0.03935 BTC; standby USDT decreases by 2000U; absolute component balances UNKNOWN.",
+        "extreme_crash_reserve_action": "NONE__20K_RESERVED_FOR_FLASH_CRASH_SYSTEMIC_LIQUIDITY_SHOCK_OR_SEVERE_MISPRICING_ONLY",
+        "prior_plan_review": "Dec3 plan 58650 entry / 59800 / 60500 / 57550 add is invalidated by the Dec3 quantum-risk headline and >10% liquidation selloff; price traded far below the prior zone. Exact user order/fill and path unavailable; do not infer fills or MFE/MAE."
+      },
+      "evidence": {
+        "sources": [
+          "https://www.coinglass.com/currencies/BTC?aff_unique2=unknown&code=unknown",
+          "https://dboqo.com/data/kline/?interval=4h&market=spot",
+          "https://www.borearis.com/en/analysis/bitcoin/",
+          "https://www.coinglass.com/etf/bitcoin",
+          "https://www.bls.gov/schedule/news_release/empSit.htm",
+          "https://www.coindesk.com/markets/2026/12/03/u-s-government-urges-faster-move-to-quantum-resistant-encryption-bitcoin-crashes-to-usd52-000"
+        ],
+        "key_facts": [
+          "CoinGlass quote 52475.3 at 2026-12-04 02:09 UTC+8 (=01:09 HCMC); stale about 6h54 at report time.",
+          "Binance spot 4h candle 00:00-04:00 UTC Dec4 closed near 52119; low 51486; volume about 10.3k BTC. Raw aligned 15m/1h/4h/D1 feed not comprehensively captured; latest 4h source is available.",
+          "Borearis 30m view at 2026-12-04 01:36 UTC+8: pivot 52924.5, bullish intraday target 55768.4; daily/medium/long trend bearish, daily RSI about 20.",
+          "CoinGlass snapshot: 24h OI 41.16B (-4.22%), funding +0.0053%/8h, 24h liquidations 1.60B with 1.38B longs; snapshot timestamp 02:09 UTC+8.",
+          "US spot BTC ETF latest complete session Dec2 +190.2M; Dec3 not yet reported/finalized in source.",
+          "BLS November employment situation scheduled Dec4 08:30 ET = 21:30 HCMC.",
+          "CoinDesk reports Dec3 quantum migration guidance caused BTC selloff; agencies said no immediate widespread threat and no public evidence BTC network compromised."
+        ],
+        "market_regime": "EXTREME_VOLATILITY_AFTER_QUANTUM_RISK_HEADLINE_AND_LONG_LIQUIDATION_CASCADE"
+      },
+      "actual": {
+        "buy_filled": null,
+        "sell_filled": null,
+        "confirmed_btc_quantity": null,
+        "realized_net_profit_usdt": null,
+        "status": "NO_NEW_USER_CONFIRMATION__UNKNOWN"
+      },
+      "reconciliation": {
+        "portfolio_state_updated_at": "2026-10-03",
+        "decision_journal_updated_at": "2026-09-28",
+        "sentinel_last_successful_scan_at": "2026-10-11T04:35:12.046Z",
+        "sentinel_runtime_status": "DISABLED_NO_ACTIVE_LEADING_ANALYSIS",
+        "current_remaining_btc": "UNKNOWN",
+        "current_free_usdt": "UNKNOWN",
+        "current_open_orders": "UNKNOWN",
+        "fees": "UNKNOWN",
+        "allocation_gate": "BLOCKED_STALE_PORTFOLIO_AND_DECISION_JOURNAL"
+      },
+      "review": {
+        "status": "PENDING_FUTURE_PRICE_PATH_AND_USER_FILL_CONFIRMATION",
+        "mfe_usdt": null,
+        "mae_usdt": null,
+        "net_profitable_window": null,
+        "sold_too_early": null,
+        "rebuy_missed": null,
+        "failed_reason": "NO_USER_CONFIRMED_TRADE__MARKET_SHOCK_AND_EXECUTION_DATA_INCOMPLETE"
+      }
     }
   ],
   "aggregates": {
