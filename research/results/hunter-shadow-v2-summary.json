@@ -1,9 +1,9 @@
 {
   "realized_net_pnl_usdt": 1650.57,
-  "open_unrealized_pnl_usdt": -6291.8,
-  "estimated_exit_cost_usdt": 15.17,
-  "mark_to_market_net_pnl_usdt": -4659.11,
-  "reference_mark_to_market_net_pnl_usdt": -4641.23,
+  "open_unrealized_pnl_usdt": -6143.52,
+  "estimated_exit_cost_usdt": 14.84,
+  "mark_to_market_net_pnl_usdt": -4505.07,
+  "reference_mark_to_market_net_pnl_usdt": -4492.95,
   "closed_win_rate": 0.953125,
   "open_loss_exposure_usdt": 13000.0,
   "thesis_invalidated_open_count": 0,
@@ -14,9 +14,9 @@
   "mark_to_market_basis": "FULL_QUANTITY_LIQUIDATION_ESTIMATES",
   "estimated_exit_cost_basis": "SAME_DEPTH_RECEIPT_MID",
   "metric_scope": "SHADOW_MODEL_NOT_ACTUAL_FILLS",
-  "generation_id": "20261206T025730558393Z",
+  "generation_id": "MONITOR_20261206T105540438867Z",
   "schema": "hunter_shadow_v2_summary_v3",
-  "as_of_utc": "2026-12-06T03:01:25.709363+00:00",
+  "as_of_utc": "2026-12-06T10:55:50.869079+00:00",
   "mode": "SIMULATION_ONLY_NO_REAL_ORDERS",
   "strategy": "CAPITAL_DECISION_ENGINE_V2",
   "policy_version": "shadow-consistent-v2-leading-risk-phase1",
@@ -200,9 +200,9 @@
         "exit_sequence": 1,
         "episode_consumed_sequence": 0,
         "streak_start_sequence": 1,
-        "pending_principal_usdt": 1000.0,
-        "rolling_realized_loss_usdt": 521.69,
-        "evaluated_at_utc": "2026-12-06T03:01:25.709363+00:00",
+        "pending_principal_usdt": 0.0,
+        "rolling_realized_loss_usdt": 0.0,
+        "evaluated_at_utc": "2026-12-06T10:55:50.869079+00:00",
         "loss_threshold_met": false,
         "market_confirmation": {
           "state": "NOT_BAD",
@@ -210,7 +210,7 @@
           "btc_rapid_drop": false,
           "broad_altcoin_weakness": false,
           "confirmed": false,
-          "observation_id": "09a927c7edfcc96f0de191fc24fe97740bd652e086d504e0516cbf5f86b63fb2"
+          "observation_id": "0c27be23e663c372f20496d011136889533a6be16bd4bb34f68f8d79a483446d"
         }
       },
       "loss_freeze_episode": null,
@@ -220,16 +220,16 @@
       "realized_net_pnl_usdt": 1650.57,
       "equity_usdt": 21650.57,
       "used_capital_usdt": 13000.0,
-      "market_regime": "NEUTRAL",
+      "market_regime": "STRONG",
       "market_regime_evidence": {
-        "btc_change_24h_pct": -0.219,
-        "negative_breadth": 0.4152,
-        "max_utilization": 0.75
+        "btc_change_24h_pct": 3.207,
+        "negative_breadth": 0.2562,
+        "max_utilization": 0.95
       },
       "hard_cash_floor_pct": 0.05,
-      "max_deployable_usdt": 12178.45,
-      "allocator_available_usdt": 0.0,
-      "strategic_allocator_available_usdt": 0,
+      "max_deployable_usdt": 20000.0,
+      "allocator_available_usdt": 4000.0,
+      "strategic_allocator_available_usdt": 3000.0,
       "total_cash_usdt": 8650.57,
       "tail_risk_budget": {
         "budget_usdt": 4000.0,
@@ -239,8 +239,8 @@
         "stress_loss_fraction_with_buffer": 1.0,
         "tail_cap_usdt": 4000.0,
         "quarantined_cash_usdt": 0.0,
-        "systemic_recovery_release_fraction": 0.75,
-        "effective_tail_cap_usdt": 3000.0,
+        "systemic_recovery_release_fraction": 1.0,
+        "effective_tail_cap_usdt": 4000.0,
         "candidate_budget_caps_usdt": {
           "1000": 1000.0,
           "2000": 2000.0,
@@ -250,59 +250,59 @@
         "realized_profit_expands_tail_budget": false
       },
       "systemic_risk": {
-        "level": "ELEVATED",
+        "level": "NORMAL",
         "raw_level": "NORMAL",
         "reasons": [
           "STABLECOIN_DEPEG_ELEVATED"
         ],
-        "entered_at_utc": "2026-12-05T23:17:57.449720+00:00",
-        "updated_at_utc": "2026-12-06T03:01:25.709363+00:00",
-        "last_observation_id": "09a927c7edfcc96f0de191fc24fe97740bd652e086d504e0516cbf5f86b63fb2",
-        "last_observed_at_utc": "2026-12-06T03:01:25.709363+00:00",
-        "recovery_observations": 3,
+        "entered_at_utc": "2026-12-06T10:55:50.869079+00:00",
+        "updated_at_utc": "2026-12-06T10:55:50.869079+00:00",
+        "last_observation_id": "0c27be23e663c372f20496d011136889533a6be16bd4bb34f68f8d79a483446d",
+        "last_observed_at_utc": "2026-12-06T10:55:40.438867+00:00",
+        "recovery_observations": 4,
         "recovery_required": 4,
-        "recovery_mode": true,
-        "last_recovery_counted_at_utc": "2026-12-06T03:01:25.709363+00:00",
+        "recovery_mode": false,
+        "last_recovery_counted_at_utc": "2026-12-06T10:55:50.869079+00:00",
         "recovery_min_gap_seconds": 300.0,
-        "risk_release_fraction": 0.75,
+        "risk_release_fraction": 1.0,
         "evidence": {
           "schema": "hunter_systemic_risk_evidence_v1",
-          "observed_at_utc": "2026-12-06T03:01:25.709363+00:00",
-          "observation_id": "09a927c7edfcc96f0de191fc24fe97740bd652e086d504e0516cbf5f86b63fb2",
-          "scan_generation_id": "20261206T025730558393Z",
-          "scan_as_of_utc": "2026-12-06T02:57:30.558393+00:00",
+          "observed_at_utc": "2026-12-06T10:55:40.438867+00:00",
+          "observation_id": "0c27be23e663c372f20496d011136889533a6be16bd4bb34f68f8d79a483446d",
+          "scan_generation_id": "MONITOR_20261206T105540438867Z",
+          "scan_as_of_utc": "2026-12-06T10:55:40.438867+00:00",
           "scan_fresh": true,
           "btc_short": {
-            "return_5m_pct": -0.0489,
-            "return_15m_pct": 0.0144,
-            "return_1h_pct": 0.4857,
-            "last_completed_close_utc": "2026-12-06T02:59:59.999000+00:00"
+            "return_5m_pct": 0.055,
+            "return_15m_pct": 0.2138,
+            "return_1h_pct": 0.3807,
+            "last_completed_close_utc": "2026-12-06T10:54:59.999000+00:00"
           },
           "btc_fetch_error": null,
           "breadth": {
-            "sample_count": 407,
-            "negative_fraction": 0.4152,
-            "loss_5pct_fraction": 0.059,
-            "loss_10pct_fraction": 0.0098
+            "sample_count": 725,
+            "negative_fraction": 0.2552,
+            "loss_5pct_fraction": 0.0966,
+            "loss_10pct_fraction": 0.0648
           },
           "liquidity": {
-            "fresh_sample_count": 260,
-            "catastrophic_fraction": 0.0885,
+            "fresh_sample_count": 80,
+            "catastrophic_fraction": 0.025,
             "hard_spread_bps": 200.0,
             "hard_min_depth_usdt": 5000.0
           },
           "stablecoins": {
             "prices": {
-              "USDCUSDT": 1.0009,
-              "FDUSDUSDT": 0.9932,
-              "TUSDUSDT": 0.9998
+              "USDCUSDT": 1.0008,
+              "FDUSDUSDT": 0.9929,
+              "TUSDUSDT": 0.9995
             },
             "deviation_pct": {
-              "USDCUSDT": 0.09,
-              "FDUSDUSDT": 0.68,
-              "TUSDUSDT": 0.02
+              "USDCUSDT": 0.08,
+              "FDUSDUSDT": 0.71,
+              "TUSDUSDT": 0.05
             },
-            "max_deviation_pct": 0.68,
+            "max_deviation_pct": 0.71,
             "fetch_error": null
           },
           "missing_or_stale": [],
@@ -434,11 +434,12 @@
           "79eb3bedf3442d4dc7efb1aa26f039aadc07bfd779fe36d47af29e48eea9f81e",
           "e943f49fe77b411fd6cb45e400ce70e70ea1d320d203ef8add90ab945d9f469d",
           "8826572f10f3925d09e3069dd2c611202e1c11e9b987da673a0ce90664461ff0",
-          "09a927c7edfcc96f0de191fc24fe97740bd652e086d504e0516cbf5f86b63fb2"
+          "09a927c7edfcc96f0de191fc24fe97740bd652e086d504e0516cbf5f86b63fb2",
+          "0c27be23e663c372f20496d011136889533a6be16bd4bb34f68f8d79a483446d"
         ],
-        "last_recovery_seen_at_utc": "2026-12-06T03:01:25.709363+00:00",
-        "last_recovery_seen_observed_at_utc": "2026-12-06T03:01:25.709363+00:00",
-        "last_recovery_counted_observed_at_utc": "2026-12-06T03:01:25.709363+00:00"
+        "last_recovery_seen_at_utc": "2026-12-06T10:55:50.869079+00:00",
+        "last_recovery_seen_observed_at_utc": "2026-12-06T10:55:40.438867+00:00",
+        "last_recovery_counted_observed_at_utc": "2026-12-06T10:55:40.438867+00:00"
       }
     },
     "tail_risk_phase1": {
@@ -556,9 +557,9 @@
         "exit_sequence": 1,
         "episode_consumed_sequence": 0,
         "streak_start_sequence": 1,
-        "pending_principal_usdt": 1000.0,
-        "rolling_realized_loss_usdt": 521.69,
-        "evaluated_at_utc": "2026-12-06T03:01:25.709363+00:00",
+        "pending_principal_usdt": 0.0,
+        "rolling_realized_loss_usdt": 0.0,
+        "evaluated_at_utc": "2026-12-06T10:55:50.869079+00:00",
         "loss_threshold_met": false,
         "market_confirmation": {
           "state": "NOT_BAD",
@@ -566,66 +567,66 @@
           "btc_rapid_drop": false,
           "broad_altcoin_weakness": false,
           "confirmed": false,
-          "observation_id": "09a927c7edfcc96f0de191fc24fe97740bd652e086d504e0516cbf5f86b63fb2"
+          "observation_id": "0c27be23e663c372f20496d011136889533a6be16bd4bb34f68f8d79a483446d"
         }
       },
       "loss_freeze_episode": null,
       "new_risk_blocked": false,
       "effective_quarantined_cash_usdt": 0.0,
       "systemic_risk": {
-        "level": "ELEVATED",
+        "level": "NORMAL",
         "raw_level": "NORMAL",
         "reasons": [
           "STABLECOIN_DEPEG_ELEVATED"
         ],
-        "entered_at_utc": "2026-12-05T23:17:57.449720+00:00",
-        "updated_at_utc": "2026-12-06T03:01:25.709363+00:00",
-        "last_observation_id": "09a927c7edfcc96f0de191fc24fe97740bd652e086d504e0516cbf5f86b63fb2",
-        "last_observed_at_utc": "2026-12-06T03:01:25.709363+00:00",
-        "recovery_observations": 3,
+        "entered_at_utc": "2026-12-06T10:55:50.869079+00:00",
+        "updated_at_utc": "2026-12-06T10:55:50.869079+00:00",
+        "last_observation_id": "0c27be23e663c372f20496d011136889533a6be16bd4bb34f68f8d79a483446d",
+        "last_observed_at_utc": "2026-12-06T10:55:40.438867+00:00",
+        "recovery_observations": 4,
         "recovery_required": 4,
-        "recovery_mode": true,
-        "last_recovery_counted_at_utc": "2026-12-06T03:01:25.709363+00:00",
+        "recovery_mode": false,
+        "last_recovery_counted_at_utc": "2026-12-06T10:55:50.869079+00:00",
         "recovery_min_gap_seconds": 300.0,
-        "risk_release_fraction": 0.75,
+        "risk_release_fraction": 1.0,
         "evidence": {
           "schema": "hunter_systemic_risk_evidence_v1",
-          "observed_at_utc": "2026-12-06T03:01:25.709363+00:00",
-          "observation_id": "09a927c7edfcc96f0de191fc24fe97740bd652e086d504e0516cbf5f86b63fb2",
-          "scan_generation_id": "20261206T025730558393Z",
-          "scan_as_of_utc": "2026-12-06T02:57:30.558393+00:00",
+          "observed_at_utc": "2026-12-06T10:55:40.438867+00:00",
+          "observation_id": "0c27be23e663c372f20496d011136889533a6be16bd4bb34f68f8d79a483446d",
+          "scan_generation_id": "MONITOR_20261206T105540438867Z",
+          "scan_as_of_utc": "2026-12-06T10:55:40.438867+00:00",
           "scan_fresh": true,
           "btc_short": {
-            "return_5m_pct": -0.0489,
-            "return_15m_pct": 0.0144,
-            "return_1h_pct": 0.4857,
-            "last_completed_close_utc": "2026-12-06T02:59:59.999000+00:00"
+            "return_5m_pct": 0.055,
+            "return_15m_pct": 0.2138,
+            "return_1h_pct": 0.3807,
+            "last_completed_close_utc": "2026-12-06T10:54:59.999000+00:00"
           },
           "btc_fetch_error": null,
           "breadth": {
-            "sample_count": 407,
-            "negative_fraction": 0.4152,
-            "loss_5pct_fraction": 0.059,
-            "loss_10pct_fraction": 0.0098
+            "sample_count": 725,
+            "negative_fraction": 0.2552,
+            "loss_5pct_fraction": 0.0966,
+            "loss_10pct_fraction": 0.0648
           },
           "liquidity": {
-            "fresh_sample_count": 260,
-            "catastrophic_fraction": 0.0885,
+            "fresh_sample_count": 80,
+            "catastrophic_fraction": 0.025,
             "hard_spread_bps": 200.0,
             "hard_min_depth_usdt": 5000.0
           },
           "stablecoins": {
             "prices": {
-              "USDCUSDT": 1.0009,
-              "FDUSDUSDT": 0.9932,
-              "TUSDUSDT": 0.9998
+              "USDCUSDT": 1.0008,
+              "FDUSDUSDT": 0.9929,
+              "TUSDUSDT": 0.9995
             },
             "deviation_pct": {
-              "USDCUSDT": 0.09,
-              "FDUSDUSDT": 0.68,
-              "TUSDUSDT": 0.02
+              "USDCUSDT": 0.08,
+              "FDUSDUSDT": 0.71,
+              "TUSDUSDT": 0.05
             },
-            "max_deviation_pct": 0.68,
+            "max_deviation_pct": 0.71,
             "fetch_error": null
           },
           "missing_or_stale": [],
@@ -757,11 +758,12 @@
           "79eb3bedf3442d4dc7efb1aa26f039aadc07bfd779fe36d47af29e48eea9f81e",
           "e943f49fe77b411fd6cb45e400ce70e70ea1d320d203ef8add90ab945d9f469d",
           "8826572f10f3925d09e3069dd2c611202e1c11e9b987da673a0ce90664461ff0",
-          "09a927c7edfcc96f0de191fc24fe97740bd652e086d504e0516cbf5f86b63fb2"
+          "09a927c7edfcc96f0de191fc24fe97740bd652e086d504e0516cbf5f86b63fb2",
+          "0c27be23e663c372f20496d011136889533a6be16bd4bb34f68f8d79a483446d"
         ],
-        "last_recovery_seen_at_utc": "2026-12-06T03:01:25.709363+00:00",
-        "last_recovery_seen_observed_at_utc": "2026-12-06T03:01:25.709363+00:00",
-        "last_recovery_counted_observed_at_utc": "2026-12-06T03:01:25.709363+00:00"
+        "last_recovery_seen_at_utc": "2026-12-06T10:55:50.869079+00:00",
+        "last_recovery_seen_observed_at_utc": "2026-12-06T10:55:40.438867+00:00",
+        "last_recovery_counted_observed_at_utc": "2026-12-06T10:55:40.438867+00:00"
       },
       "calibration_only": true,
       "capital_authority": "NONE_SHADOW_ONLY",
@@ -799,7 +801,7 @@
           "backfilled": 63
         },
         "6h": {
-          "due": 63,
+          "due": 64,
           "backfilled": 63
         },
         "24h": {
@@ -893,7 +895,7 @@
           "backfilled": 50
         },
         "6h": {
-          "due": 50,
+          "due": 51,
           "backfilled": 50
         },
         "24h": {
@@ -930,5 +932,110 @@
       }
     }
   },
-  "capital_authority": "NONE_SHADOW_ONLY"
+  "capital_authority": "NONE_SHADOW_ONLY",
+  "exit_decision_cohorts": {
+    "scope": "SEPARATE_REVIEW_COHORTS_TOTAL_REALIZED_PNL_UNCHANGED",
+    "user_manual": {
+      "count": 2,
+      "net_pnl_usdt": -261.83,
+      "opportunity_evaluation": {
+        "evaluated_positions": 2,
+        "holding_mfe_available": 2,
+        "full_opportunity_mfe_available": 2,
+        "completed_72h_observations": 2,
+        "post_exit_coverage": {
+          "1h": {
+            "due": 2,
+            "backfilled": 2
+          },
+          "6h": {
+            "due": 2,
+            "backfilled": 2
+          },
+          "24h": {
+            "due": 2,
+            "backfilled": 2
+          },
+          "48h": {
+            "due": 2,
+            "backfilled": 2
+          },
+          "72h": {
+            "due": 2,
+            "backfilled": 2
+          }
+        },
+        "avg_completed_72h_max_return_from_sell_pct": 7.3985,
+        "full_opportunity_metrics_provisional": false,
+        "avg_holding_mfe_pct": 3.6726,
+        "median_holding_mfe_pct": 3.6726,
+        "avg_full_opportunity_mfe_pct": 3.6726,
+        "median_full_opportunity_mfe_pct": 3.6726,
+        "avg_realized_net_return_pct": -13.0915,
+        "avg_holding_profit_capture_ratio": 0.0,
+        "avg_full_opportunity_capture_ratio": 0.0,
+        "potential_premature_exit_count": 0,
+        "profit_giveback_count": 2,
+        "full_opportunity_mfe_distribution": {
+          "lt_0": 0,
+          "0_3": 0,
+          "3_5": 2,
+          "5_10": 0,
+          "10_20": 0,
+          "gt_20": 0
+        }
+      }
+    },
+    "automatic_strategy": {
+      "count": 62,
+      "net_pnl_usdt": 1912.4,
+      "opportunity_evaluation": {
+        "evaluated_positions": 62,
+        "holding_mfe_available": 62,
+        "full_opportunity_mfe_available": 62,
+        "completed_72h_observations": 61,
+        "post_exit_coverage": {
+          "1h": {
+            "due": 62,
+            "backfilled": 61
+          },
+          "6h": {
+            "due": 62,
+            "backfilled": 61
+          },
+          "24h": {
+            "due": 61,
+            "backfilled": 61
+          },
+          "48h": {
+            "due": 61,
+            "backfilled": 61
+          },
+          "72h": {
+            "due": 61,
+            "backfilled": 61
+          }
+        },
+        "avg_completed_72h_max_return_from_sell_pct": 8.2236,
+        "full_opportunity_metrics_provisional": true,
+        "avg_holding_mfe_pct": 5.908,
+        "median_holding_mfe_pct": 4.0239,
+        "avg_full_opportunity_mfe_pct": 11.8698,
+        "median_full_opportunity_mfe_pct": 6.3674,
+        "avg_realized_net_return_pct": 1.9556,
+        "avg_holding_profit_capture_ratio": 0.308,
+        "avg_full_opportunity_capture_ratio": 0.2066,
+        "potential_premature_exit_count": 13,
+        "profit_giveback_count": 0,
+        "full_opportunity_mfe_distribution": {
+          "lt_0": 0,
+          "0_3": 12,
+          "3_5": 13,
+          "5_10": 18,
+          "10_20": 9,
+          "gt_20": 10
+        }
+      }
+    }
+  }
 }
