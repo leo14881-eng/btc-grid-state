@@ -2,13 +2,6 @@
   "schema": "hunter_shadow_v2_overfilter_guard_v1",
   "cycles": [
     {
-      "at_utc": "2026-12-05T17:15:23.678331+00:00",
-      "generation_id": "20261205T171115449232Z",
-      "buys": 0,
-      "safe_misses": [],
-      "risk_blocked": true
-    },
-    {
       "at_utc": "2026-12-05T21:56:49.545847+00:00",
       "generation_id": "20261205T215318224443Z",
       "buys": 0,
@@ -203,13 +196,51 @@
       "buys": 0,
       "safe_misses": [],
       "risk_blocked": false
+    },
+    {
+      "at_utc": "2026-12-08T22:20:31.617599+00:00",
+      "generation_id": "20261208T221432934886Z",
+      "buys": 0,
+      "safe_misses": [
+        {
+          "asset": "PROVE",
+          "change_24h_pct": 8.972,
+          "reasons": [
+            "SCORE_WEAK"
+          ],
+          "estimated_rr": 1.651
+        },
+        {
+          "asset": "1000CHEEMS",
+          "change_24h_pct": 14.162,
+          "reasons": [
+            "SCORE_WEAK",
+            "BTC_RELATIVE_WEAK"
+          ],
+          "estimated_rr": 1.648
+        },
+        {
+          "asset": "LINEA",
+          "change_24h_pct": 10.732,
+          "reasons": [
+            "SCORE_WEAK",
+            "BTC_RELATIVE_WEAK"
+          ],
+          "estimated_rr": 1.712
+        }
+      ],
+      "risk_blocked": false
     }
   ],
-  "status": "NORMAL",
-  "as_of_utc": "2026-12-08T11:01:15.838259+00:00",
-  "consecutive_zero_buy_cycles": 10,
-  "recent_safe_missed_assets": [],
-  "optimizer_action": "NONE",
+  "status": "OVER_FILTERING",
+  "as_of_utc": "2026-12-08T22:20:31.617599+00:00",
+  "consecutive_zero_buy_cycles": 11,
+  "recent_safe_missed_assets": [
+    "1000CHEEMS",
+    "LINEA",
+    "PROVE"
+  ],
+  "optimizer_action": "RELAX_ONE_SHADOW_DIMENSION_AND_AB_TEST",
   "live_capital_rules_changed": false,
   "capital_authority": "NONE_SHADOW_ONLY"
 }
