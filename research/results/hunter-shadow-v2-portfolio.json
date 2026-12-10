@@ -28,8 +28,8 @@
       ],
       "mfe_pct": 0.8706,
       "mae_pct": -47.9977,
-      "last_price": 0.546,
-      "last_marked_at_utc": "2026-12-10T07:59:13.314455+00:00",
+      "last_price": 0.543,
+      "last_marked_at_utc": "2026-12-10T10:24:26.738763+00:00",
       "capital_authority": "NONE_SHADOW_ONLY",
       "discovery_gate": "BROAD_FORWARD_SAMPLE",
       "execution_channel": {
@@ -45,10 +45,12 @@
         "source": "CAPITAL_REVIEW_FINAL_ACTION",
         "purpose": "SINGLE_AUTHORITATIVE_ENTRY_DECISION"
       },
-      "holding_hours": 1616.94,
+      "holding_hours": 1619.36,
       "degraded_cycles": 0,
-      "health_state": "STRONG",
-      "health_reasons": [],
+      "health_state": "WEAKENING",
+      "health_reasons": [
+        "SCORE_WEAK"
+      ],
       "sample_cohort": "MIGRATION_SAMPLE",
       "holding_mfe_pct": 0.8121,
       "holding_peak_price": 0.869,
@@ -60,20 +62,20 @@
       "observation_complete": false,
       "opportunity_backfill_source": "BINANCE_SPOT_KLINES_5M",
       "opportunity_backfill_at_utc": "2026-10-04T18:38:50.633672+00:00",
-      "last_health_evidence_id": "c9f810dede424be2c71d0c24ae1ca23ffa1906de8bf759e4455c470f9e08c74e",
-      "last_health_observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
-      "last_health_generation_id": "MONITOR_20261210T075857518268Z",
-      "recovery_state": "RECOVERING",
+      "last_health_evidence_id": "c6de97f3ceec34dc96e3ff3fa0c67a0e2b0d86d0ab7b8d8bb05d2f67383240fe",
+      "last_health_observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+      "last_health_generation_id": "MONITOR_20261210T102415296386Z",
+      "recovery_state": "LOSS_RECOVERY",
       "last_exit_estimate": {
         "status": "SHADOW_RECEIPT_ESTIMATE",
         "venue": "BINANCE_SPOT",
-        "net_pnl_usdt": -739.9645062345207,
-        "vwap": 0.5449185874081408,
+        "net_pnl_usdt": -749.8648931472817,
+        "vwap": 0.5406370375010237,
         "quantity": 2314.651802492712,
         "capital": 2000.0,
         "fee_bps": 10,
-        "book_mid": 0.546,
-        "fetched_at": "2026-12-10T07:59:13.311809+00:00",
+        "book_mid": 0.5425,
+        "fetched_at": "2026-12-10T10:24:26.290365+00:00",
         "source_timestamp": null,
         "historical_execution_verified": false
       },
@@ -82,23 +84,12 @@
         "state": "UNARMED",
         "historical_arm_status": "NOT_OBSERVED",
         "transitions": [],
-        "last_generation_id": "MONITOR_20261210T075857518268Z",
-        "last_observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "last_reference_price": 0.546,
-        "last_reference_net_pnl_usdt": -737.4639157231402
+        "last_generation_id": "MONITOR_20261210T102415296386Z",
+        "last_observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "last_reference_price": 0.543,
+        "last_reference_net_pnl_usdt": -744.4009271752109
       },
       "health_transitions": [
-        {
-          "from": "DEGRADED",
-          "to": "WEAKENING",
-          "generation_id": "MONITOR_20261127T145013108705Z",
-          "observed_at_utc": "2026-11-27T14:50:13.108705+00:00",
-          "reasons": [
-            "SCORE_WEAK",
-            "SIGNALS_WEAK",
-            "BTC_RELATIVE_NEGATIVE"
-          ]
-        },
         {
           "from": "WEAKENING",
           "to": "DEGRADED",
@@ -383,19 +374,22 @@
           "generation_id": "20261210T065103210478Z",
           "observed_at_utc": "2026-12-10T06:53:43.212860+00:00",
           "reasons": []
+        },
+        {
+          "from": "STRONG",
+          "to": "WEAKENING",
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "reasons": [
+            "SCORE_WEAK"
+          ]
         }
       ],
       "loss_recovery_lifecycle": {
         "schema": "hunter_loss_recovery_v1",
         "persistent_invalidation_count": 0,
-        "recovery_observations": 1,
+        "recovery_observations": 0,
         "transitions": [
-          {
-            "from": "PERSISTENT_INVALIDATION",
-            "to": "LOSS_RECOVERY",
-            "generation_id": "MONITOR_20261017T225312313418Z",
-            "at": "2026-10-17T22:53:33.553913+00:00"
-          },
           {
             "from": "LOSS_RECOVERY",
             "to": "RECOVERING",
@@ -581,19 +575,27 @@
             "to": "RECOVERING",
             "generation_id": "20261210T065103210478Z",
             "at": "2026-12-10T06:55:34.050818+00:00"
+          },
+          {
+            "from": "RECOVERING",
+            "to": "LOSS_RECOVERY",
+            "generation_id": "MONITOR_20261210T102415296386Z",
+            "at": "2026-12-10T10:24:26.738763+00:00"
           }
         ],
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "health_state": "STRONG",
-        "health_reasons": [],
-        "score": 8.4661,
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "health_state": "WEAKENING",
+        "health_reasons": [
+          "SCORE_WEAK"
+        ],
+        "score": 3.56,
         "independent": 3,
-        "btc_relative_1h": 2.0072,
-        "btc_relative_4h": 2.1781,
-        "relative_acceleration": 1.4626,
-        "spread_bps": 36.63,
-        "bid_depth": 52229.05,
+        "btc_relative_1h": 0.4026,
+        "btc_relative_4h": 2.5457,
+        "relative_acceleration": -0.2338,
+        "spread_bps": 18.433,
+        "bid_depth": 50904.89,
         "supply_identity_risk": [
           "ASSET_IDENTITY_NOT_CORROBORATED"
         ],
@@ -603,20 +605,22 @@
         "risk_reduction_authorized": false,
         "counterfactual": {
           "scope": "OBSERVATION_ONLY",
-          "current_net_pnl_usdt": -737.4639157231402,
+          "current_net_pnl_usdt": -744.4009271752109,
           "future_recovery": "UNKNOWN"
         },
         "last_recovered_at_utc": "2026-10-12T15:30:52.163703+00:00",
         "last_recovered_generation_id": "MONITOR_20261012T153030266366Z"
       },
-      "recovery_generation_id": "MONITOR_20261210T075857518268Z",
+      "recovery_generation_id": "MONITOR_20261210T102415296386Z",
       "health_lifecycle_snapshot": {
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "health_state": "STRONG",
-        "health_reasons": [],
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "health_state": "WEAKENING",
+        "health_reasons": [
+          "SCORE_WEAK"
+        ],
         "degraded_cycles": 0,
-        "recovery_state": "RECOVERING"
+        "recovery_state": "LOSS_RECOVERY"
       },
       "execution_venue": "BINANCE_SPOT",
       "market_symbol": "NEXOUSDT",
@@ -670,8 +674,8 @@
       "observation_complete": false,
       "sample_cohort": "NEW_VERSION_SAMPLE",
       "data_provenance": "LIVE_OBSERVATION",
-      "last_price": 16.34,
-      "last_marked_at_utc": "2026-12-10T07:59:13.314455+00:00",
+      "last_price": 16.11,
+      "last_marked_at_utc": "2026-12-10T10:24:26.738763+00:00",
       "capital_authority": "NONE_SHADOW_ONLY",
       "discovery_gate": "BROAD_FORWARD_SAMPLE",
       "execution_channel": {
@@ -687,26 +691,28 @@
         "source": "CAPITAL_REVIEW_FINAL_ACTION",
         "purpose": "SINGLE_AUTHORITATIVE_ENTRY_DECISION"
       },
-      "holding_hours": 1584.88,
-      "degraded_cycles": 0,
-      "last_health_evidence_id": "16e7482b3915387077982208b59113865a604eb4024970dddc31bfed4410c3d6",
-      "last_health_observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
-      "last_health_generation_id": "MONITOR_20261210T075857518268Z",
+      "holding_hours": 1587.3,
+      "degraded_cycles": 1,
+      "last_health_evidence_id": "bd7e8ac4c2f6ab26b47f4a5247f5f2b10881f68360e09e02ce6908aad3fe3667",
+      "last_health_observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+      "last_health_generation_id": "MONITOR_20261210T102415296386Z",
       "health_state": "WEAKENING",
       "health_reasons": [
-        "SCORE_WEAK"
+        "SCORE_WEAK",
+        "SIGNALS_WEAK",
+        "RELATIVE_MOMENTUM_DECELERATING"
       ],
       "recovery_state": "LOSS_RECOVERY",
       "last_exit_estimate": {
         "status": "SHADOW_RECEIPT_ESTIMATE",
         "venue": "BINANCE_SPOT",
-        "net_pnl_usdt": -1174.53973176189,
-        "vwap": 16.32095798056675,
+        "net_pnl_usdt": -1185.2092911978584,
+        "vwap": 16.11,
         "quantity": 50.62733178878082,
         "capital": 2000.0,
         "fee_bps": 10,
-        "book_mid": 16.34,
-        "fetched_at": "2026-12-10T07:59:11.824610+00:00",
+        "book_mid": 16.119999999999997,
+        "fetched_at": "2026-12-10T10:24:25.850016+00:00",
         "source_timestamp": null,
         "historical_execution_verified": false
       },
@@ -715,10 +721,10 @@
         "state": "UNARMED",
         "historical_arm_status": "NOT_OBSERVED",
         "transitions": [],
-        "last_generation_id": "MONITOR_20261210T075857518268Z",
-        "last_observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "last_reference_price": 16.34,
-        "last_reference_net_pnl_usdt": -1173.57664917275
+        "last_generation_id": "MONITOR_20261210T102415296386Z",
+        "last_observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "last_reference_price": 16.11,
+        "last_reference_net_pnl_usdt": -1185.2092911978584
       },
       "health_transitions": [
         {
@@ -1244,19 +1250,21 @@
             "at": "2026-12-04T23:16:43.659177+00:00"
           }
         ],
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
         "health_state": "WEAKENING",
         "health_reasons": [
-          "SCORE_WEAK"
+          "SCORE_WEAK",
+          "SIGNALS_WEAK",
+          "RELATIVE_MOMENTUM_DECELERATING"
         ],
-        "score": 3.7487,
-        "independent": 2,
-        "btc_relative_1h": 0.5151,
-        "btc_relative_4h": 1.9933,
-        "relative_acceleration": 0.0168,
-        "spread_bps": 12.24,
-        "bid_depth": 20825.76,
+        "score": 0.3883,
+        "independent": 0,
+        "btc_relative_1h": -1.2067,
+        "btc_relative_4h": 0.3883,
+        "relative_acceleration": -1.3038,
+        "spread_bps": 12.407,
+        "bid_depth": 27504.05,
         "supply_identity_risk": [],
         "mfe_pct": 0.0,
         "mae_pct": -63.611,
@@ -1264,21 +1272,23 @@
         "risk_reduction_authorized": false,
         "counterfactual": {
           "scope": "OBSERVATION_ONLY",
-          "current_net_pnl_usdt": -1173.57664917275,
+          "current_net_pnl_usdt": -1185.2092911978584,
           "future_recovery": "UNKNOWN"
         },
         "last_recovered_at_utc": "2026-10-16T05:13:20.251685+00:00",
         "last_recovered_generation_id": "MONITOR_20261016T051256728359Z"
       },
-      "recovery_generation_id": "MONITOR_20261210T075857518268Z",
+      "recovery_generation_id": "MONITOR_20261210T102415296386Z",
       "health_lifecycle_snapshot": {
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
         "health_state": "WEAKENING",
         "health_reasons": [
-          "SCORE_WEAK"
+          "SCORE_WEAK",
+          "SIGNALS_WEAK",
+          "RELATIVE_MOMENTUM_DECELERATING"
         ],
-        "degraded_cycles": 0,
+        "degraded_cycles": 1,
         "recovery_state": "LOSS_RECOVERY"
       },
       "execution_venue": "BINANCE_SPOT",
@@ -1337,8 +1347,8 @@
       "observation_complete": false,
       "sample_cohort": "NEW_VERSION_SAMPLE",
       "data_provenance": "LIVE_OBSERVATION",
-      "last_price": 0.01592,
-      "last_marked_at_utc": "2026-12-10T07:59:13.314455+00:00",
+      "last_price": 0.01613,
+      "last_marked_at_utc": "2026-12-10T10:24:26.738763+00:00",
       "capital_authority": "NONE_SHADOW_ONLY",
       "discovery_gate": "BROAD_FORWARD_SAMPLE",
       "execution_channel": {
@@ -1354,26 +1364,24 @@
         "source": "CAPITAL_REVIEW_FINAL_ACTION",
         "purpose": "SINGLE_AUTHORITATIVE_ENTRY_DECISION"
       },
-      "holding_hours": 1581.65,
+      "holding_hours": 1584.07,
       "degraded_cycles": 0,
-      "last_health_evidence_id": "e056da5996162aa2f7d50ce732632ae5b9543522b3398d98e6b107097bf85ffd",
-      "last_health_observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
-      "last_health_generation_id": "MONITOR_20261210T075857518268Z",
-      "health_state": "WEAKENING",
-      "health_reasons": [
-        "SCORE_WEAK"
-      ],
-      "recovery_state": "LOSS_RECOVERY",
+      "last_health_evidence_id": "52c969b01e90fb80c98537a58b2034dfdd41aaf7926fd13a21d65182ab06f8d4",
+      "last_health_observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+      "last_health_generation_id": "MONITOR_20261210T102415296386Z",
+      "health_state": "STRONG",
+      "health_reasons": [],
+      "recovery_state": "RECOVERING",
       "last_exit_estimate": {
         "status": "SHADOW_RECEIPT_ESTIMATE",
         "venue": "BINANCE_SPOT",
-        "net_pnl_usdt": -1068.5665270724842,
-        "vwap": 0.01590826971982343,
+        "net_pnl_usdt": -1056.8066780985346,
+        "vwap": 0.01610912018824603,
         "quantity": 58608.87797272214,
         "capital": 2000.0,
         "fee_bps": 10,
-        "book_mid": 0.01593,
-        "fetched_at": "2026-12-10T07:59:12.771601+00:00",
+        "book_mid": 0.01613,
+        "fetched_at": "2026-12-10T10:24:25.846030+00:00",
         "source_timestamp": null,
         "historical_execution_verified": false
       },
@@ -1382,21 +1390,12 @@
         "state": "UNARMED",
         "historical_arm_status": "NOT_OBSERVED",
         "transitions": [],
-        "last_generation_id": "MONITOR_20261210T075857518268Z",
-        "last_observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "last_reference_price": 0.01592,
-        "last_reference_net_pnl_usdt": -1067.8797160115892
+        "last_generation_id": "MONITOR_20261210T102415296386Z",
+        "last_observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "last_reference_price": 0.01613,
+        "last_reference_net_pnl_usdt": -1055.584159501692
       },
       "health_transitions": [
-        {
-          "from": "STRONG",
-          "to": "WEAKENING",
-          "generation_id": "20261123T085932557891Z",
-          "observed_at_utc": "2026-11-23T09:01:51.664932+00:00",
-          "reasons": [
-            "SCORE_WEAK"
-          ]
-        },
         {
           "from": "WEAKENING",
           "to": "DEGRADED",
@@ -1702,19 +1701,20 @@
           "reasons": [
             "SCORE_WEAK"
           ]
+        },
+        {
+          "from": "WEAKENING",
+          "to": "STRONG",
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "reasons": []
         }
       ],
       "loss_recovery_lifecycle": {
         "schema": "hunter_loss_recovery_v1",
         "persistent_invalidation_count": 0,
-        "recovery_observations": 0,
+        "recovery_observations": 1,
         "transitions": [
-          {
-            "from": "LOSS_RECOVERY",
-            "to": "PERSISTENT_INVALIDATION",
-            "generation_id": "MONITOR_20261017T075753354375Z",
-            "at": "2026-10-17T07:58:14.612930+00:00"
-          },
           {
             "from": "PERSISTENT_INVALIDATION",
             "to": "LOSS_RECOVERY",
@@ -1900,21 +1900,25 @@
             "to": "LOSS_RECOVERY",
             "generation_id": "MONITOR_20261210T075857518268Z",
             "at": "2026-12-10T07:59:13.314455+00:00"
+          },
+          {
+            "from": "LOSS_RECOVERY",
+            "to": "RECOVERING",
+            "generation_id": "MONITOR_20261210T102415296386Z",
+            "at": "2026-12-10T10:24:26.738763+00:00"
           }
         ],
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "health_state": "WEAKENING",
-        "health_reasons": [
-          "SCORE_WEAK"
-        ],
-        "score": 5.0763,
-        "independent": 2,
-        "btc_relative_1h": 0.6462,
-        "btc_relative_4h": 3.3907,
-        "relative_acceleration": -0.2014,
-        "spread_bps": 12.555,
-        "bid_depth": 13240.38,
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "health_state": "STRONG",
+        "health_reasons": [],
+        "score": 7.1416,
+        "independent": 4,
+        "btc_relative_1h": 1.1739,
+        "btc_relative_4h": 3.2529,
+        "relative_acceleration": 0.3607,
+        "spread_bps": 12.399,
+        "bid_depth": 19075.05,
         "supply_identity_risk": [
           "ASSET_IDENTITY_NOT_CORROBORATED"
         ],
@@ -1924,22 +1928,20 @@
         "risk_reduction_authorized": false,
         "counterfactual": {
           "scope": "OBSERVATION_ONLY",
-          "current_net_pnl_usdt": -1067.8797160115892,
+          "current_net_pnl_usdt": -1055.584159501692,
           "future_recovery": "UNKNOWN"
         },
         "last_recovered_at_utc": "2026-10-16T04:38:07.618839+00:00",
         "last_recovered_generation_id": "MONITOR_20261016T043746063385Z"
       },
-      "recovery_generation_id": "MONITOR_20261210T075857518268Z",
+      "recovery_generation_id": "MONITOR_20261210T102415296386Z",
       "health_lifecycle_snapshot": {
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "health_state": "WEAKENING",
-        "health_reasons": [
-          "SCORE_WEAK"
-        ],
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "health_state": "STRONG",
+        "health_reasons": [],
         "degraded_cycles": 0,
-        "recovery_state": "LOSS_RECOVERY"
+        "recovery_state": "RECOVERING"
       },
       "execution_venue": "BINANCE_SPOT",
       "market_symbol": "ENJUSDT",
@@ -2005,8 +2007,8 @@
       "observation_complete": false,
       "sample_cohort": "NEW_VERSION_SAMPLE",
       "data_provenance": "LIVE_OBSERVATION",
-      "last_price": 0.2324,
-      "last_marked_at_utc": "2026-12-10T07:59:13.314455+00:00",
+      "last_price": 0.2271,
+      "last_marked_at_utc": "2026-12-10T10:24:26.738763+00:00",
       "capital_authority": "NONE_SHADOW_ONLY",
       "discovery_gate": "BROAD_FORWARD_SAMPLE",
       "execution_channel": {
@@ -2040,24 +2042,18 @@
       },
       "shadow_entry_execution_venue": "BINANCE_SPOT",
       "shadow_entry_model_observed_at_utc": "2026-10-11T23:24:20.030357+00:00",
-      "holding_hours": 1424.51,
-      "degraded_cycles": 0,
-      "last_health_evidence_id": "e96755a7e7f7216469f33e3ea1fca9801035005d2c8385814edff9a34fa06e8e",
-      "last_health_observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
-      "last_health_generation_id": "MONITOR_20261210T075857518268Z",
-      "health_state": "STRONG",
-      "health_reasons": [],
+      "holding_hours": 1426.93,
+      "degraded_cycles": 1,
+      "last_health_evidence_id": "30834bd96a50c8141599596394d610a6648fc263e9a072911ff050b05c399315",
+      "last_health_observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+      "last_health_generation_id": "MONITOR_20261210T102415296386Z",
+      "health_state": "WEAKENING",
+      "health_reasons": [
+        "SCORE_WEAK",
+        "SIGNALS_WEAK",
+        "RELATIVE_MOMENTUM_DECELERATING"
+      ],
       "health_transitions": [
-        {
-          "from": "DEGRADED",
-          "to": "WEAKENING",
-          "generation_id": "MONITOR_20261125T134122858578Z",
-          "observed_at_utc": "2026-11-25T13:41:22.858578+00:00",
-          "reasons": [
-            "SCORE_WEAK",
-            "BTC_RELATIVE_NEGATIVE"
-          ]
-        },
         {
           "from": "WEAKENING",
           "to": "DEGRADED",
@@ -2364,18 +2360,29 @@
           "generation_id": "MONITOR_20261210T075857518268Z",
           "observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
           "reasons": []
+        },
+        {
+          "from": "STRONG",
+          "to": "WEAKENING",
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "reasons": [
+            "SCORE_WEAK",
+            "SIGNALS_WEAK",
+            "RELATIVE_MOMENTUM_DECELERATING"
+          ]
         }
       ],
       "last_exit_estimate": {
         "status": "SHADOW_RECEIPT_ESTIMATE",
         "venue": "BINANCE_SPOT",
-        "net_pnl_usdt": -1046.7940770571656,
-        "vwap": 0.2323,
+        "net_pnl_usdt": -1068.5417799912898,
+        "vwap": 0.227,
         "quantity": 4107.447623873699,
         "capital": 2000.0,
         "fee_bps": 10,
-        "book_mid": 0.23235,
-        "fetched_at": "2026-12-10T07:59:11.839510+00:00",
+        "book_mid": 0.22705,
+        "fetched_at": "2026-12-10T10:24:26.292267+00:00",
         "source_timestamp": null,
         "historical_execution_verified": false
       },
@@ -2384,22 +2391,16 @@
         "state": "UNARMED",
         "historical_arm_status": "NOT_OBSERVED",
         "transitions": [],
-        "last_generation_id": "MONITOR_20261210T075857518268Z",
-        "last_observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "last_reference_price": 0.2324,
-        "last_reference_net_pnl_usdt": -1046.3837430395406
+        "last_generation_id": "MONITOR_20261210T102415296386Z",
+        "last_observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "last_reference_price": 0.2271,
+        "last_reference_net_pnl_usdt": -1068.1314459736645
       },
       "loss_recovery_lifecycle": {
         "schema": "hunter_loss_recovery_v1",
         "persistent_invalidation_count": 0,
-        "recovery_observations": 1,
+        "recovery_observations": 0,
         "transitions": [
-          {
-            "from": "PERSISTENT_INVALIDATION",
-            "to": "LOSS_RECOVERY",
-            "generation_id": "MONITOR_20261017T165306244229Z",
-            "at": "2026-10-17T16:53:27.974119+00:00"
-          },
           {
             "from": "LOSS_RECOVERY",
             "to": "PERSISTENT_INVALIDATION",
@@ -2585,19 +2586,29 @@
             "to": "RECOVERING",
             "generation_id": "MONITOR_20261210T075857518268Z",
             "at": "2026-12-10T07:59:13.314455+00:00"
+          },
+          {
+            "from": "RECOVERING",
+            "to": "LOSS_RECOVERY",
+            "generation_id": "MONITOR_20261210T102415296386Z",
+            "at": "2026-12-10T10:24:26.738763+00:00"
           }
         ],
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "health_state": "STRONG",
-        "health_reasons": [],
-        "score": 6.6155,
-        "independent": 5,
-        "btc_relative_1h": 1.3307,
-        "btc_relative_4h": 2.6753,
-        "relative_acceleration": 0.6619,
-        "spread_bps": 4.304,
-        "bid_depth": 217062.57,
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "health_state": "WEAKENING",
+        "health_reasons": [
+          "SCORE_WEAK",
+          "SIGNALS_WEAK",
+          "RELATIVE_MOMENTUM_DECELERATING"
+        ],
+        "score": 0.2673,
+        "independent": 0,
+        "btc_relative_1h": -1.2719,
+        "btc_relative_4h": 0.2673,
+        "relative_acceleration": -1.3387,
+        "spread_bps": 4.404,
+        "bid_depth": 250963.52,
         "supply_identity_risk": [
           "ASSET_IDENTITY_NOT_CORROBORATED"
         ],
@@ -2607,21 +2618,25 @@
         "risk_reduction_authorized": false,
         "counterfactual": {
           "scope": "OBSERVATION_ONLY",
-          "current_net_pnl_usdt": -1046.3837430395406,
+          "current_net_pnl_usdt": -1068.1314459736645,
           "future_recovery": "UNKNOWN"
         },
         "last_recovered_at_utc": "2026-10-15T14:37:26.784182+00:00",
         "last_recovered_generation_id": "MONITOR_20261015T143704672954Z"
       },
-      "recovery_state": "RECOVERING",
-      "recovery_generation_id": "MONITOR_20261210T075857518268Z",
+      "recovery_state": "LOSS_RECOVERY",
+      "recovery_generation_id": "MONITOR_20261210T102415296386Z",
       "health_lifecycle_snapshot": {
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "health_state": "STRONG",
-        "health_reasons": [],
-        "degraded_cycles": 0,
-        "recovery_state": "RECOVERING"
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "health_state": "WEAKENING",
+        "health_reasons": [
+          "SCORE_WEAK",
+          "SIGNALS_WEAK",
+          "RELATIVE_MOMENTUM_DECELERATING"
+        ],
+        "degraded_cycles": 1,
+        "recovery_state": "LOSS_RECOVERY"
       }
     },
     {
@@ -2657,8 +2672,8 @@
       "observation_complete": false,
       "sample_cohort": "NEW_VERSION_SAMPLE",
       "data_provenance": "LIVE_OBSERVATION",
-      "last_price": 0.0529,
-      "last_marked_at_utc": "2026-12-10T07:59:13.314455+00:00",
+      "last_price": 0.0517,
+      "last_marked_at_utc": "2026-12-10T10:24:26.738763+00:00",
       "capital_authority": "NONE_SHADOW_ONLY",
       "discovery_gate": "BROAD_FORWARD_SAMPLE",
       "execution_channel": {
@@ -2692,14 +2707,17 @@
       },
       "shadow_entry_execution_venue": "BINANCE_SPOT",
       "shadow_entry_model_observed_at_utc": "2026-10-14T17:24:14.405766+00:00",
-      "holding_hours": 1358.55,
-      "degraded_cycles": 0,
-      "last_health_evidence_id": "53f37dec3e3107f6d792176588c39c72572a579982e8649f4a3c9229df1a7454",
-      "last_health_observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
-      "last_health_generation_id": "MONITOR_20261210T075857518268Z",
+      "holding_hours": 1360.97,
+      "degraded_cycles": 1,
+      "last_health_evidence_id": "617776a127f6881dc34fc03e37761e4001cc611a1e6cfaa65775603649ac1ecf",
+      "last_health_observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+      "last_health_generation_id": "MONITOR_20261210T102415296386Z",
       "health_state": "WEAKENING",
       "health_reasons": [
-        "SCORE_WEAK"
+        "SCORE_WEAK",
+        "SIGNALS_WEAK",
+        "BTC_RELATIVE_NEGATIVE",
+        "RELATIVE_MOMENTUM_DECELERATING"
       ],
       "health_transitions": [
         {
@@ -3012,13 +3030,13 @@
       "last_exit_estimate": {
         "status": "SHADOW_RECEIPT_ESTIMATE",
         "venue": "BINANCE_SPOT",
-        "net_pnl_usdt": -603.0929532128207,
-        "vwap": 0.0528,
+        "net_pnl_usdt": -612.1135679125293,
+        "vwap": 0.0516,
         "quantity": 7524.703620043894,
         "capital": 1000.0,
         "fee_bps": 10,
-        "book_mid": 0.05285,
-        "fetched_at": "2026-12-10T07:59:13.313849+00:00",
+        "book_mid": 0.051699999999999996,
+        "fetched_at": "2026-12-10T10:24:26.290927+00:00",
         "source_timestamp": null,
         "historical_execution_verified": false
       },
@@ -3027,10 +3045,10 @@
         "state": "UNARMED",
         "historical_arm_status": "NOT_OBSERVED",
         "transitions": [],
-        "last_generation_id": "MONITOR_20261210T075857518268Z",
-        "last_observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "last_reference_price": 0.0529,
-        "last_reference_net_pnl_usdt": -602.3412353211784
+        "last_generation_id": "MONITOR_20261210T102415296386Z",
+        "last_observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "last_reference_price": 0.0517,
+        "last_reference_net_pnl_usdt": -611.3618500208869
       },
       "loss_recovery_lifecycle": {
         "schema": "hunter_loss_recovery_v1",
@@ -3230,19 +3248,22 @@
             "at": "2026-12-07T15:18:29.686256+00:00"
           }
         ],
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
         "health_state": "WEAKENING",
         "health_reasons": [
-          "SCORE_WEAK"
+          "SCORE_WEAK",
+          "SIGNALS_WEAK",
+          "BTC_RELATIVE_NEGATIVE",
+          "RELATIVE_MOMENTUM_DECELERATING"
         ],
-        "score": 2.9685,
-        "independent": 2,
-        "btc_relative_1h": -0.0455,
-        "btc_relative_4h": 2.6102,
-        "relative_acceleration": -0.698,
-        "spread_bps": 18.921,
-        "bid_depth": 28439.22,
+        "score": 0.1637,
+        "independent": 1,
+        "btc_relative_1h": -1.8644,
+        "btc_relative_4h": -1.022,
+        "relative_acceleration": -1.6089,
+        "spread_bps": 38.685,
+        "bid_depth": 16942.8,
         "supply_identity_risk": [
           "ASSET_IDENTITY_NOT_CORROBORATED"
         ],
@@ -3252,22 +3273,25 @@
         "risk_reduction_authorized": false,
         "counterfactual": {
           "scope": "OBSERVATION_ONLY",
-          "current_net_pnl_usdt": -602.3412353211784,
+          "current_net_pnl_usdt": -611.3618500208869,
           "future_recovery": "UNKNOWN"
         },
         "last_recovered_at_utc": "2026-10-16T05:03:01.415624+00:00",
         "last_recovered_generation_id": "MONITOR_20261016T050238291820Z"
       },
       "recovery_state": "LOSS_RECOVERY",
-      "recovery_generation_id": "MONITOR_20261210T075857518268Z",
+      "recovery_generation_id": "MONITOR_20261210T102415296386Z",
       "health_lifecycle_snapshot": {
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
         "health_state": "WEAKENING",
         "health_reasons": [
-          "SCORE_WEAK"
+          "SCORE_WEAK",
+          "SIGNALS_WEAK",
+          "BTC_RELATIVE_NEGATIVE",
+          "RELATIVE_MOMENTUM_DECELERATING"
         ],
-        "degraded_cycles": 0,
+        "degraded_cycles": 1,
         "recovery_state": "LOSS_RECOVERY"
       }
     },
@@ -3304,8 +3328,8 @@
       "observation_complete": false,
       "sample_cohort": "NEW_VERSION_SAMPLE",
       "data_provenance": "LIVE_OBSERVATION",
-      "last_price": 93.79,
-      "last_marked_at_utc": "2026-12-10T07:59:13.314455+00:00",
+      "last_price": 92.36,
+      "last_marked_at_utc": "2026-12-10T10:24:26.738763+00:00",
       "capital_authority": "NONE_SHADOW_ONLY",
       "discovery_gate": "BROAD_FORWARD_SAMPLE",
       "execution_channel": {
@@ -3339,23 +3363,17 @@
       },
       "shadow_entry_execution_venue": "BINANCE_SPOT",
       "shadow_entry_model_observed_at_utc": "2026-10-20T15:06:50.447538+00:00",
-      "holding_hours": 1216.86,
-      "degraded_cycles": 0,
-      "last_health_evidence_id": "751d83763063545188b08cbf3dc1a43a2a05b743fdc740f32d4bbe8db10b796d",
-      "last_health_observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
-      "last_health_generation_id": "MONITOR_20261210T075857518268Z",
-      "health_state": "STRONG",
-      "health_reasons": [],
+      "holding_hours": 1219.28,
+      "degraded_cycles": 1,
+      "last_health_evidence_id": "bf9276916f3a001ae2204baf227f89541954e4e90647504c5f860e8e3e4d5795",
+      "last_health_observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+      "last_health_generation_id": "MONITOR_20261210T102415296386Z",
+      "health_state": "WEAKENING",
+      "health_reasons": [
+        "SCORE_WEAK",
+        "SIGNALS_WEAK"
+      ],
       "health_transitions": [
-        {
-          "from": "STRONG",
-          "to": "WEAKENING",
-          "generation_id": "MONITOR_20261124T054413472998Z",
-          "observed_at_utc": "2026-11-24T05:44:13.472998+00:00",
-          "reasons": [
-            "SCORE_WEAK"
-          ]
-        },
         {
           "from": "WEAKENING",
           "to": "DEGRADED",
@@ -3664,18 +3682,28 @@
           "generation_id": "20261210T065103210478Z",
           "observed_at_utc": "2026-12-10T06:53:43.212860+00:00",
           "reasons": []
+        },
+        {
+          "from": "STRONG",
+          "to": "WEAKENING",
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "reasons": [
+            "SCORE_WEAK",
+            "SIGNALS_WEAK"
+          ]
         }
       ],
       "last_exit_estimate": {
         "status": "SHADOW_RECEIPT_ESTIMATE",
         "venue": "BINANCE_SPOT",
-        "net_pnl_usdt": -401.8225158600409,
-        "vwap": 93.79103513760053,
+        "net_pnl_usdt": -411.27817626013416,
+        "vwap": 92.30843808179617,
         "quantity": 6.384152382174871,
         "capital": 1000.0,
         "fee_bps": 10,
-        "book_mid": 93.81,
-        "fetched_at": "2026-12-10T07:59:12.770831+00:00",
+        "book_mid": 92.33,
+        "fetched_at": "2026-12-10T10:24:26.735034+00:00",
         "source_timestamp": null,
         "historical_execution_verified": false
       },
@@ -3706,10 +3734,10 @@
             "net_pnl_usdt": -6.063665551404142
           }
         ],
-        "last_generation_id": "MONITOR_20261210T075857518268Z",
-        "last_observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "last_reference_price": 93.79,
-        "last_reference_net_pnl_usdt": -401.829117727743,
+        "last_generation_id": "MONITOR_20261210T102415296386Z",
+        "last_observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "last_reference_price": 92.36,
+        "last_reference_net_pnl_usdt": -410.9493262963466,
         "armed_at_utc": "2026-10-21T18:40:40.462268+00:00",
         "armed_generation_id": "20261021T183645586434Z",
         "armed_reference_price": 160.09,
@@ -3724,7 +3752,7 @@
       "loss_recovery_lifecycle": {
         "schema": "hunter_loss_recovery_v1",
         "persistent_invalidation_count": 0,
-        "recovery_observations": 1,
+        "recovery_observations": 0,
         "transitions": [
           {
             "from": "NONE",
@@ -3809,19 +3837,28 @@
             "to": "RECOVERING",
             "generation_id": "20261210T065103210478Z",
             "at": "2026-12-10T06:55:34.050818+00:00"
+          },
+          {
+            "from": "RECOVERING",
+            "to": "LOSS_RECOVERY",
+            "generation_id": "MONITOR_20261210T102415296386Z",
+            "at": "2026-12-10T10:24:26.738763+00:00"
           }
         ],
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "health_state": "STRONG",
-        "health_reasons": [],
-        "score": 6.6703,
-        "independent": 4,
-        "btc_relative_1h": 1.4959,
-        "btc_relative_4h": 2.2957,
-        "relative_acceleration": 0.9219,
-        "spread_bps": 2.132,
-        "bid_depth": 186697.39,
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "health_state": "WEAKENING",
+        "health_reasons": [
+          "SCORE_WEAK",
+          "SIGNALS_WEAK"
+        ],
+        "score": 1.5247,
+        "independent": 1,
+        "btc_relative_1h": -0.4201,
+        "btc_relative_4h": 1.2155,
+        "relative_acceleration": -0.724,
+        "spread_bps": 2.166,
+        "bid_depth": 161339.42,
         "supply_identity_risk": [
           "ASSET_IDENTITY_NOT_CORROBORATED"
         ],
@@ -3831,33 +3868,36 @@
         "risk_reduction_authorized": false,
         "counterfactual": {
           "scope": "OBSERVATION_ONLY",
-          "current_net_pnl_usdt": -401.829117727743,
+          "current_net_pnl_usdt": -410.9493262963466,
           "future_recovery": "UNKNOWN"
         }
       },
-      "recovery_state": "RECOVERING",
-      "recovery_generation_id": "MONITOR_20261210T075857518268Z",
+      "recovery_state": "LOSS_RECOVERY",
+      "recovery_generation_id": "MONITOR_20261210T102415296386Z",
       "health_lifecycle_snapshot": {
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "health_state": "STRONG",
-        "health_reasons": [],
-        "degraded_cycles": 0,
-        "recovery_state": "RECOVERING"
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "health_state": "WEAKENING",
+        "health_reasons": [
+          "SCORE_WEAK",
+          "SIGNALS_WEAK"
+        ],
+        "degraded_cycles": 1,
+        "recovery_state": "LOSS_RECOVERY"
       },
       "profit_protection_review": {
         "armed": true,
-        "raw_pct": -40.05113454777883,
+        "raw_pct": -40.96516458932567,
         "mfe_pct": 2.3266,
-        "giveback_pct": 42.37773454777883,
+        "giveback_pct": 43.291764589325666,
         "protect_floor_pct": 0.55,
         "exit": true,
         "arm_provenance": "HISTORICAL_MFE_RECALCULATION_ONLY",
         "historical_execution_window": "UNVERIFIABLE_HISTORICAL_EXECUTION_WINDOW",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "reference_price": 93.79,
-        "net_pnl_usdt": -401.829117727743,
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "reference_price": 92.36,
+        "net_pnl_usdt": -410.9493262963466,
         "fee_bps_per_side": 10,
         "tranche_cost_inputs": [
           {
@@ -3904,7 +3944,7 @@
       "sample_cohort": "NEW_VERSION_SAMPLE",
       "data_provenance": "LIVE_OBSERVATION",
       "last_price": 0.9994,
-      "last_marked_at_utc": "2026-12-10T07:59:13.314455+00:00",
+      "last_marked_at_utc": "2026-12-10T10:24:26.738763+00:00",
       "capital_authority": "NONE_SHADOW_ONLY",
       "discovery_gate": "BROAD_FORWARD_SAMPLE",
       "execution_channel": {
@@ -3938,14 +3978,15 @@
       },
       "shadow_entry_execution_venue": "BINANCE_SPOT",
       "shadow_entry_model_observed_at_utc": "2026-10-29T21:51:03.292951+00:00",
-      "holding_hours": 994.12,
-      "degraded_cycles": 0,
-      "last_health_evidence_id": "77e3276ec3f757d3f615eebe89bec3eff56b9a5025bdc614932b700fab3202d8",
-      "last_health_observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
-      "last_health_generation_id": "MONITOR_20261210T075857518268Z",
+      "holding_hours": 996.54,
+      "degraded_cycles": 1,
+      "last_health_evidence_id": "e540df09b8962ff8c5b8b01644825c4546e92b045f14a74209870e77251779f5",
+      "last_health_observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+      "last_health_generation_id": "MONITOR_20261210T102415296386Z",
       "health_state": "WEAKENING",
       "health_reasons": [
-        "SCORE_WEAK"
+        "SCORE_WEAK",
+        "SIGNALS_WEAK"
       ],
       "health_transitions": [
         {
@@ -4275,7 +4316,7 @@
         "capital": 1000.0,
         "fee_bps": 10,
         "book_mid": 0.99945,
-        "fetched_at": "2026-12-10T07:59:12.771111+00:00",
+        "fetched_at": "2026-12-10T10:24:26.295620+00:00",
         "source_timestamp": null,
         "historical_execution_verified": false
       },
@@ -4284,8 +4325,8 @@
         "state": "UNARMED",
         "historical_arm_status": "NOT_OBSERVED",
         "transitions": [],
-        "last_generation_id": "MONITOR_20261210T075857518268Z",
-        "last_observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
+        "last_generation_id": "MONITOR_20261210T102415296386Z",
+        "last_observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
         "last_reference_price": 0.9994,
         "last_reference_net_pnl_usdt": -2.4471104699937314
       },
@@ -4397,19 +4438,20 @@
             "at": "2026-12-07T15:18:29.686256+00:00"
           }
         ],
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
         "health_state": "WEAKENING",
         "health_reasons": [
-          "SCORE_WEAK"
+          "SCORE_WEAK",
+          "SIGNALS_WEAK"
         ],
-        "score": 2.7088,
-        "independent": 2,
-        "btc_relative_1h": 0.3312,
-        "btc_relative_4h": 0.8794,
-        "relative_acceleration": 0.1113,
+        "score": 1.6146,
+        "independent": 1,
+        "btc_relative_1h": -0.5285,
+        "btc_relative_4h": 1.6146,
+        "relative_acceleration": -0.9322,
         "spread_bps": 1.001,
-        "bid_depth": 6641859.37,
+        "bid_depth": 6556156.27,
         "supply_identity_risk": [],
         "mfe_pct": 0.05,
         "mae_pct": -0.15,
@@ -4422,15 +4464,16 @@
         }
       },
       "recovery_state": "LOSS_RECOVERY",
-      "recovery_generation_id": "MONITOR_20261210T075857518268Z",
+      "recovery_generation_id": "MONITOR_20261210T102415296386Z",
       "health_lifecycle_snapshot": {
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
         "health_state": "WEAKENING",
         "health_reasons": [
-          "SCORE_WEAK"
+          "SCORE_WEAK",
+          "SIGNALS_WEAK"
         ],
-        "degraded_cycles": 0,
+        "degraded_cycles": 1,
         "recovery_state": "LOSS_RECOVERY"
       }
     },
@@ -4467,8 +4510,8 @@
       "observation_complete": false,
       "sample_cohort": "NEW_VERSION_SAMPLE",
       "data_provenance": "LIVE_OBSERVATION",
-      "last_price": 0.0259,
-      "last_marked_at_utc": "2026-12-10T07:59:13.314455+00:00",
+      "last_price": 0.0252,
+      "last_marked_at_utc": "2026-12-10T10:24:26.738763+00:00",
       "capital_authority": "NONE_SHADOW_ONLY",
       "discovery_gate": "BROAD_FORWARD_SAMPLE",
       "execution_channel": {
@@ -4502,14 +4545,17 @@
       },
       "shadow_entry_execution_venue": "BINANCE_SPOT",
       "shadow_entry_model_observed_at_utc": "2026-10-30T15:58:47.047642+00:00",
-      "holding_hours": 975.99,
-      "degraded_cycles": 0,
-      "last_health_evidence_id": "63c71e8a9f4305c2a00291dc65d91fa8a0e5ad198fbdf4e97060a1ed4c9dda0c",
-      "last_health_observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
-      "last_health_generation_id": "MONITOR_20261210T075857518268Z",
+      "holding_hours": 978.41,
+      "degraded_cycles": 1,
+      "last_health_evidence_id": "5d1e6f4eae65d33ecffe24440fbf0878206a3e66bd73f6f96ec94d884e0906a8",
+      "last_health_observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+      "last_health_generation_id": "MONITOR_20261210T102415296386Z",
       "health_state": "WEAKENING",
       "health_reasons": [
-        "SCORE_WEAK"
+        "SCORE_WEAK",
+        "SIGNALS_WEAK",
+        "BTC_RELATIVE_NEGATIVE",
+        "RELATIVE_MOMENTUM_DECELERATING"
       ],
       "health_transitions": [
         {
@@ -4809,13 +4855,13 @@
       "last_exit_estimate": {
         "status": "SHADOW_RECEIPT_ESTIMATE",
         "venue": "BINANCE_SPOT",
-        "net_pnl_usdt": -399.45858994698096,
-        "vwap": 0.025710405754330506,
+        "net_pnl_usdt": -411.38060293789556,
+        "vwap": 0.025200000000000004,
         "quantity": 23381.293875705243,
         "capital": 1000.0,
         "fee_bps": 10,
-        "book_mid": 0.025849999999999998,
-        "fetched_at": "2026-12-10T07:59:11.810245+00:00",
+        "book_mid": 0.02525,
+        "fetched_at": "2026-12-10T10:24:25.851199+00:00",
         "source_timestamp": null,
         "historical_execution_verified": false
       },
@@ -4824,10 +4870,10 @@
         "state": "UNARMED",
         "historical_arm_status": "NOT_OBSERVED",
         "transitions": [],
-        "last_generation_id": "MONITOR_20261210T075857518268Z",
-        "last_observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "last_reference_price": 0.0259,
-        "last_reference_net_pnl_usdt": -395.03006413061496
+        "last_generation_id": "MONITOR_20261210T102415296386Z",
+        "last_observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "last_reference_price": 0.0252,
+        "last_reference_net_pnl_usdt": -411.38060293789556
       },
       "loss_recovery_lifecycle": {
         "schema": "hunter_loss_recovery_v1",
@@ -4859,19 +4905,22 @@
             "at": "2026-11-16T03:06:22.912234+00:00"
           }
         ],
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
         "health_state": "WEAKENING",
         "health_reasons": [
-          "SCORE_WEAK"
+          "SCORE_WEAK",
+          "SIGNALS_WEAK",
+          "BTC_RELATIVE_NEGATIVE",
+          "RELATIVE_MOMENTUM_DECELERATING"
         ],
-        "score": 5.2847,
-        "independent": 3,
-        "btc_relative_1h": 0.7188,
-        "btc_relative_4h": 3.251,
-        "relative_acceleration": -0.094,
-        "spread_bps": 38.685,
-        "bid_depth": 38033.85,
+        "score": 0.0,
+        "independent": 0,
+        "btc_relative_1h": -1.3159,
+        "btc_relative_4h": -0.711,
+        "relative_acceleration": -1.1382,
+        "spread_bps": 39.604,
+        "bid_depth": 44057.14,
         "supply_identity_risk": [],
         "mfe_pct": 0.2347,
         "mae_pct": -49.061,
@@ -4879,22 +4928,25 @@
         "risk_reduction_authorized": false,
         "counterfactual": {
           "scope": "OBSERVATION_ONLY",
-          "current_net_pnl_usdt": -395.03006413061496,
+          "current_net_pnl_usdt": -411.38060293789556,
           "future_recovery": "UNKNOWN"
         },
         "last_recovered_at_utc": "2026-11-15T23:46:01.729834+00:00",
         "last_recovered_generation_id": "20261115T233830067830Z"
       },
       "recovery_state": "NONE",
-      "recovery_generation_id": "MONITOR_20261210T075857518268Z",
+      "recovery_generation_id": "MONITOR_20261210T102415296386Z",
       "health_lifecycle_snapshot": {
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
         "health_state": "WEAKENING",
         "health_reasons": [
-          "SCORE_WEAK"
+          "SCORE_WEAK",
+          "SIGNALS_WEAK",
+          "BTC_RELATIVE_NEGATIVE",
+          "RELATIVE_MOMENTUM_DECELERATING"
         ],
-        "degraded_cycles": 0,
+        "degraded_cycles": 1,
         "recovery_state": "NONE"
       }
     },
@@ -4931,8 +4983,8 @@
       "observation_complete": false,
       "sample_cohort": "NEW_VERSION_SAMPLE",
       "data_provenance": "LIVE_OBSERVATION",
-      "last_price": 1.138,
-      "last_marked_at_utc": "2026-12-10T07:59:13.314455+00:00",
+      "last_price": 1.102,
+      "last_marked_at_utc": "2026-12-10T10:24:26.738763+00:00",
       "capital_authority": "NONE_SHADOW_ONLY",
       "discovery_gate": "BROAD_FORWARD_SAMPLE",
       "execution_channel": {
@@ -4966,14 +5018,17 @@
       },
       "shadow_entry_execution_venue": "BINANCE_SPOT",
       "shadow_entry_model_observed_at_utc": "2026-10-31T00:50:01.205798+00:00",
-      "holding_hours": 967.14,
-      "degraded_cycles": 0,
-      "last_health_evidence_id": "c1132244bd997620897860550216fc3c193c20e3771084bf04799b61c0589e1a",
-      "last_health_observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
-      "last_health_generation_id": "MONITOR_20261210T075857518268Z",
+      "holding_hours": 969.56,
+      "degraded_cycles": 1,
+      "last_health_evidence_id": "74daad899327d49be7a8e5bcb7cc83a3cbaec98a0ae8320b86d297a4d5c99952",
+      "last_health_observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+      "last_health_generation_id": "MONITOR_20261210T102415296386Z",
       "health_state": "WEAKENING",
       "health_reasons": [
-        "SCORE_WEAK"
+        "SCORE_WEAK",
+        "SIGNALS_WEAK",
+        "BTC_RELATIVE_NEGATIVE",
+        "RELATIVE_MOMENTUM_DECELERATING"
       ],
       "health_transitions": [
         {
@@ -5285,13 +5340,13 @@
       "last_exit_estimate": {
         "status": "SHADOW_RECEIPT_ESTIMATE",
         "venue": "BINANCE_SPOT",
-        "net_pnl_usdt": -299.0536588097402,
-        "vwap": 1.1370213582048725,
+        "net_pnl_usdt": -320.64348447139287,
+        "vwap": 1.102,
         "quantity": 617.0930599643265,
         "capital": 1000.0,
         "fee_bps": 10,
-        "book_mid": 1.1385,
-        "fetched_at": "2026-12-10T07:59:11.822976+00:00",
+        "book_mid": 1.1025,
+        "fetched_at": "2026-12-10T10:24:25.846871+00:00",
         "source_timestamp": null,
         "historical_execution_verified": false
       },
@@ -5300,10 +5355,10 @@
         "state": "UNARMED",
         "historical_arm_status": "NOT_OBSERVED",
         "transitions": [],
-        "last_generation_id": "MONITOR_20261210T075857518268Z",
-        "last_observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
-        "last_reference_price": 1.138,
-        "last_reference_net_pnl_usdt": -298.45034966283595
+        "last_generation_id": "MONITOR_20261210T102415296386Z",
+        "last_observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+        "last_reference_price": 1.102,
+        "last_reference_net_pnl_usdt": -320.64348447139287
       },
       "loss_recovery_lifecycle": {
         "schema": "hunter_loss_recovery_v1",
@@ -5389,19 +5444,22 @@
             "at": "2026-12-09T22:03:14.148912+00:00"
           }
         ],
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
         "health_state": "WEAKENING",
         "health_reasons": [
-          "SCORE_WEAK"
+          "SCORE_WEAK",
+          "SIGNALS_WEAK",
+          "BTC_RELATIVE_NEGATIVE",
+          "RELATIVE_MOMENTUM_DECELERATING"
         ],
-        "score": 5.0714,
-        "independent": 3,
-        "btc_relative_1h": 0.7725,
-        "btc_relative_4h": 2.6683,
-        "relative_acceleration": 0.1054,
-        "spread_bps": 8.783,
-        "bid_depth": 329069.69,
+        "score": 0.0,
+        "independent": 0,
+        "btc_relative_1h": -2.573,
+        "btc_relative_4h": -1.1215,
+        "relative_acceleration": -2.2926,
+        "spread_bps": 9.07,
+        "bid_depth": 319899.61,
         "supply_identity_risk": [
           "ASSET_IDENTITY_NOT_CORROBORATED"
         ],
@@ -5411,20 +5469,23 @@
         "risk_reduction_authorized": false,
         "counterfactual": {
           "scope": "OBSERVATION_ONLY",
-          "current_net_pnl_usdt": -298.45034966283595,
+          "current_net_pnl_usdt": -320.64348447139287,
           "future_recovery": "UNKNOWN"
         }
       },
       "recovery_state": "LOSS_RECOVERY",
-      "recovery_generation_id": "MONITOR_20261210T075857518268Z",
+      "recovery_generation_id": "MONITOR_20261210T102415296386Z",
       "health_lifecycle_snapshot": {
-        "generation_id": "MONITOR_20261210T075857518268Z",
-        "observed_at_utc": "2026-12-10T07:59:13.314455+00:00",
+        "generation_id": "MONITOR_20261210T102415296386Z",
+        "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
         "health_state": "WEAKENING",
         "health_reasons": [
-          "SCORE_WEAK"
+          "SCORE_WEAK",
+          "SIGNALS_WEAK",
+          "BTC_RELATIVE_NEGATIVE",
+          "RELATIVE_MOMENTUM_DECELERATING"
         ],
-        "degraded_cycles": 0,
+        "degraded_cycles": 1,
         "recovery_state": "LOSS_RECOVERY"
       }
     }
@@ -46545,410 +46606,9 @@
       "execution_identity_scope": "CURRENT_SHADOW_EXECUTION_MODEL"
     }
   ],
-  "updated_at_utc": "2026-12-10T07:59:13.314455+00:00",
-  "last_cycle_generation_id": "MONITOR_20261210T075857518268Z",
+  "updated_at_utc": "2026-12-10T10:24:26.738763+00:00",
+  "last_cycle_generation_id": "MONITOR_20261210T102415296386Z",
   "decisions": [
-    {
-      "at": "2026-12-09T22:03:14.148912+00:00",
-      "shadow_id": null,
-      "asset": "SXT",
-      "action": "REJECT",
-      "price": 0.00676,
-      "reasons": [
-        "DISCOVERY_SCORE_WEAK",
-        "DISCOVERY_INDEPENDENT_SIGNALS_WEAK"
-      ],
-      "evidence": {
-        "asset": "SXT",
-        "score": 1.7434,
-        "independent": 1,
-        "btc_rel_1h": -0.3999,
-        "btc_rel_4h": 1.2863,
-        "rel_accel": -0.7215,
-        "spread_bps": 14.804,
-        "bid_depth_2pct_usdt": 47916.09,
-        "ask_depth_2pct_usdt": 47864.18,
-        "buy_slippage_bps": 24.644,
-        "estimated_rr": 1.688,
-        "supply_verified": false,
-        "supply_status": "MATERIAL_NONCIRCULATING_SUPPLY_REQUIRES_UNLOCK_RESEARCH",
-        "supply_confirmed_major_risk": false,
-        "return_1h": -0.7342,
-        "return_4h": -0.295,
-        "blockers": [
-          "ASSET_IDENTITY_NOT_CORROBORATED"
-        ],
-        "signal_evidence": {
-          "generation_id": "20261209T215519685831Z",
-          "observed_at_utc": "2026-12-09T22:01:52.145520+00:00",
-          "evidence_id": "21c5bd7ae80e8d2b8491c977cb48ff4f74499e656beb24653cc9243a3db96ff1"
-        },
-        "book_observed_at_utc": "2026-12-09T22:02:29.577334+00:00"
-      },
-      "tranches": 0,
-      "notional_usdt": 0
-    },
-    {
-      "at": "2026-12-09T22:03:14.148912+00:00",
-      "shadow_id": null,
-      "asset": "DEXE",
-      "action": "REJECT",
-      "price": 0.895,
-      "reasons": [
-        "DISCOVERY_SCORE_WEAK"
-      ],
-      "evidence": {
-        "asset": "DEXE",
-        "score": 1.7295,
-        "independent": 2,
-        "btc_rel_1h": -0.4417,
-        "btc_rel_4h": 1.5813,
-        "rel_accel": -0.837,
-        "spread_bps": 22.346,
-        "bid_depth_2pct_usdt": 5386.93,
-        "ask_depth_2pct_usdt": 8915.97,
-        "buy_slippage_bps": 29.18,
-        "estimated_rr": 1.665,
-        "supply_verified": false,
-        "supply_status": "MATERIAL_NONCIRCULATING_SUPPLY_REQUIRES_UNLOCK_RESEARCH",
-        "supply_confirmed_major_risk": false,
-        "return_1h": -0.7761,
-        "return_4h": 0.0,
-        "blockers": [
-          "DEPTH_BELOW_30K_USDT"
-        ],
-        "signal_evidence": {
-          "generation_id": "20261209T215519685831Z",
-          "observed_at_utc": "2026-12-09T22:01:52.145520+00:00",
-          "evidence_id": "7fde4eee6131261d869cfae3f9e6e369abaf80b6e3f6625cfe312728747da2c4"
-        },
-        "book_observed_at_utc": "2026-12-09T22:02:28.213962+00:00"
-      },
-      "tranches": 0,
-      "notional_usdt": 0
-    },
-    {
-      "at": "2026-12-09T22:03:14.148912+00:00",
-      "shadow_id": null,
-      "asset": "LAYER",
-      "action": "SYSTEM_BLOCKED",
-      "price": 0.0344,
-      "reasons": [
-        "DISCOVERY_SCORE_WEAK",
-        "DISCOVERY_INDEPENDENT_SIGNALS_WEAK"
-      ],
-      "evidence": {
-        "asset": "LAYER",
-        "score": 1.7238,
-        "independent": 1,
-        "btc_rel_1h": 0.0436,
-        "btc_rel_4h": 1.2906,
-        "rel_accel": -0.279,
-        "spread_bps": 29.197,
-        "bid_depth_2pct_usdt": 15492.04,
-        "ask_depth_2pct_usdt": 11685.41,
-        "buy_slippage_bps": 35.207,
-        "estimated_rr": 1.761,
-        "supply_verified": false,
-        "supply_status": "UNKNOWN",
-        "supply_confirmed_major_risk": false,
-        "return_1h": -0.2907,
-        "return_4h": -0.2907,
-        "blockers": [
-          "ASSET_IDENTITY_SOURCE_UNAVAILABLE",
-          "DEPTH_BELOW_30K_USDT"
-        ],
-        "signal_evidence": {
-          "generation_id": "20261209T215519685831Z",
-          "observed_at_utc": "2026-12-09T22:01:52.145520+00:00",
-          "evidence_id": "d79194bdb86327c06e2183861caddb5032a777505e9603b22aa54593166088fa"
-        },
-        "book_observed_at_utc": "2026-12-09T22:02:29.117101+00:00"
-      },
-      "tranches": 0,
-      "notional_usdt": 0
-    },
-    {
-      "at": "2026-12-09T22:03:14.148912+00:00",
-      "shadow_id": null,
-      "asset": "QTUM",
-      "action": "REJECT",
-      "price": 0.581,
-      "reasons": [
-        "DISCOVERY_SCORE_WEAK",
-        "DISCOVERY_INDEPENDENT_SIGNALS_WEAK"
-      ],
-      "evidence": {
-        "asset": "QTUM",
-        "score": 1.7216,
-        "independent": 1,
-        "btc_rel_1h": -0.0087,
-        "btc_rel_4h": 1.4095,
-        "rel_accel": -0.3611,
-        "spread_bps": 34.423,
-        "bid_depth_2pct_usdt": 12630.56,
-        "ask_depth_2pct_usdt": 7840.83,
-        "buy_slippage_bps": 20.723,
-        "estimated_rr": 1.701,
-        "supply_verified": false,
-        "supply_status": "MATERIAL_NONCIRCULATING_SUPPLY_REQUIRES_UNLOCK_RESEARCH",
-        "supply_confirmed_major_risk": false,
-        "return_1h": -0.3431,
-        "return_4h": -0.1718,
-        "blockers": [
-          "ASSET_IDENTITY_NOT_CORROBORATED",
-          "DEPTH_BELOW_30K_USDT"
-        ],
-        "signal_evidence": {
-          "generation_id": "20261209T215519685831Z",
-          "observed_at_utc": "2026-12-09T22:01:52.145520+00:00",
-          "evidence_id": "64cfc30f5fb487f99c67c04bcdb1cb103fa042653a7b266b3e31a52a2cc6f272"
-        },
-        "book_observed_at_utc": "2026-12-09T22:02:29.555422+00:00"
-      },
-      "tranches": 0,
-      "notional_usdt": 0
-    },
-    {
-      "at": "2026-12-09T22:03:14.148912+00:00",
-      "shadow_id": null,
-      "asset": "ILV",
-      "action": "REJECT",
-      "price": 1.98,
-      "reasons": [
-        "DISCOVERY_SCORE_WEAK"
-      ],
-      "evidence": {
-        "asset": "ILV",
-        "score": 1.7213,
-        "independent": 2,
-        "btc_rel_1h": -0.1682,
-        "btc_rel_4h": 1.5813,
-        "rel_accel": -0.5635,
-        "spread_bps": 50.378,
-        "bid_depth_2pct_usdt": 17847.55,
-        "ask_depth_2pct_usdt": 25395.64,
-        "buy_slippage_bps": 25.189,
-        "estimated_rr": 1.51,
-        "supply_verified": false,
-        "supply_status": "UNKNOWN",
-        "supply_confirmed_major_risk": false,
-        "return_1h": -0.5025,
-        "return_4h": 0.0,
-        "blockers": [
-          "SPREAD_EXCEEDS_50_BPS",
-          "DEPTH_BELOW_30K_USDT"
-        ],
-        "signal_evidence": {
-          "generation_id": "20261209T215519685831Z",
-          "observed_at_utc": "2026-12-09T22:01:52.145520+00:00",
-          "evidence_id": "354dce0559a0ae72223608299119630dbd68062387865ada521af1b95986e35d"
-        },
-        "book_observed_at_utc": "2026-12-09T22:02:28.218664+00:00"
-      },
-      "tranches": 0,
-      "notional_usdt": 0
-    },
-    {
-      "at": "2026-12-09T22:03:14.148912+00:00",
-      "shadow_id": null,
-      "asset": "TAO",
-      "action": "REJECT",
-      "price": 149.5,
-      "reasons": [
-        "DISCOVERY_SCORE_WEAK",
-        "DISCOVERY_INDEPENDENT_SIGNALS_WEAK"
-      ],
-      "evidence": {
-        "asset": "TAO",
-        "score": 1.7079,
-        "independent": 1,
-        "btc_rel_1h": 0.2006,
-        "btc_rel_4h": 0.9159,
-        "rel_accel": -0.0284,
-        "spread_bps": 6.696,
-        "bid_depth_2pct_usdt": 387500.14,
-        "ask_depth_2pct_usdt": 258979.46,
-        "buy_slippage_bps": 3.348,
-        "estimated_rr": 1.81,
-        "supply_verified": false,
-        "supply_status": "MATERIAL_NONCIRCULATING_SUPPLY_REQUIRES_UNLOCK_RESEARCH",
-        "supply_confirmed_major_risk": false,
-        "return_1h": -0.1338,
-        "return_4h": -0.6653,
-        "blockers": [
-          "ASSET_IDENTITY_NOT_CORROBORATED"
-        ],
-        "signal_evidence": {
-          "generation_id": "20261209T215519685831Z",
-          "observed_at_utc": "2026-12-09T22:01:52.145520+00:00",
-          "evidence_id": "3c4cbf1c13512a686797f66cfa08b5ed9e053bbd38f08aba19016854ae9df001"
-        },
-        "book_observed_at_utc": "2026-12-09T22:02:29.634985+00:00"
-      },
-      "tranches": 0,
-      "notional_usdt": 0
-    },
-    {
-      "at": "2026-12-09T22:03:14.148912+00:00",
-      "shadow_id": null,
-      "asset": "BANK",
-      "action": "SYSTEM_BLOCKED",
-      "price": 0.0107,
-      "reasons": [
-        "DISCOVERY_SCORE_WEAK"
-      ],
-      "evidence": {
-        "asset": "BANK",
-        "score": 1.6958,
-        "independent": 2,
-        "btc_rel_1h": -0.5916,
-        "btc_rel_4h": 1.5813,
-        "rel_accel": -0.9869,
-        "spread_bps": 93.023,
-        "bid_depth_2pct_usdt": 14695.47,
-        "ask_depth_2pct_usdt": 16473.46,
-        "buy_slippage_bps": 46.512,
-        "estimated_rr": 1.498,
-        "supply_verified": false,
-        "supply_status": "UNKNOWN",
-        "supply_confirmed_major_risk": false,
-        "return_1h": -0.9259,
-        "return_4h": 0.0,
-        "blockers": [
-          "ASSET_IDENTITY_SOURCE_UNAVAILABLE",
-          "SPREAD_EXCEEDS_50_BPS",
-          "DEPTH_BELOW_30K_USDT"
-        ],
-        "signal_evidence": {
-          "generation_id": "20261209T215519685831Z",
-          "observed_at_utc": "2026-12-09T22:01:52.145520+00:00",
-          "evidence_id": "cc905236688afcf635ef255183d9252e725809850fc58a39a739cfb26d70de4a"
-        },
-        "book_observed_at_utc": "2026-12-09T22:02:28.215868+00:00"
-      },
-      "tranches": 0,
-      "notional_usdt": 0
-    },
-    {
-      "at": "2026-12-09T22:03:14.148912+00:00",
-      "shadow_id": null,
-      "asset": "NFT",
-      "action": "SYSTEM_BLOCKED",
-      "price": 1.683e-07,
-      "reasons": [
-        "DISCOVERY_SCORE_WEAK"
-      ],
-      "evidence": {
-        "asset": "NFT",
-        "score": 1.6891,
-        "independent": 2,
-        "btc_rel_1h": -0.0782,
-        "btc_rel_4h": 1.5488,
-        "rel_accel": -0.4654,
-        "spread_bps": null,
-        "bid_depth_2pct_usdt": null,
-        "ask_depth_2pct_usdt": null,
-        "buy_slippage_bps": null,
-        "estimated_rr": null,
-        "supply_verified": false,
-        "supply_status": null,
-        "supply_confirmed_major_risk": false,
-        "return_1h": -0.0594,
-        "return_4h": 0.0595,
-        "blockers": [
-          "VENUE_SPECIFIC_EXECUTION_AND_MONITOR_NOT_INTEGRATED",
-          "ASSET_IDENTITY_NOT_CORROBORATED",
-          "LIVE_ORDERBOOK_MISSING"
-        ],
-        "signal_evidence": {
-          "generation_id": "20261209T215519685831Z",
-          "observed_at_utc": "2026-12-09T22:01:52.145520+00:00",
-          "evidence_id": "87aec73243d3ec04d5dbcb3faffd6ab6e34bcc4d9932fb7b806186d78d800e8a"
-        },
-        "book_observed_at_utc": null
-      },
-      "tranches": 0,
-      "notional_usdt": 0
-    },
-    {
-      "at": "2026-12-09T22:03:14.148912+00:00",
-      "shadow_id": null,
-      "asset": "GLM",
-      "action": "WAIT",
-      "price": 0.079,
-      "reasons": [
-        "DISCOVERY_SCORE_WEAK"
-      ],
-      "evidence": {
-        "asset": "GLM",
-        "score": 1.6813,
-        "independent": 2,
-        "btc_rel_1h": -0.2946,
-        "btc_rel_4h": 1.5813,
-        "rel_accel": -0.6899,
-        "spread_bps": 25.253,
-        "bid_depth_2pct_usdt": 57080.28,
-        "ask_depth_2pct_usdt": 57132.56,
-        "buy_slippage_bps": 25.548,
-        "estimated_rr": 1.66,
-        "supply_verified": true,
-        "supply_status": "CURRENT_SUPPLY_EFFECTIVELY_FULLY_CIRCULATING",
-        "supply_confirmed_major_risk": false,
-        "return_1h": -0.6289,
-        "return_4h": 0.0,
-        "blockers": [],
-        "signal_evidence": {
-          "generation_id": "20261209T215519685831Z",
-          "observed_at_utc": "2026-12-09T22:01:52.145520+00:00",
-          "evidence_id": "45be212d229633232420a9c871c0aa643bf45e8d5a992e9420314a5f35be5387"
-        },
-        "book_observed_at_utc": "2026-12-09T22:02:28.219806+00:00"
-      },
-      "tranches": 0,
-      "notional_usdt": 0
-    },
-    {
-      "at": "2026-12-09T22:03:14.148912+00:00",
-      "shadow_id": null,
-      "asset": "ORDER",
-      "action": "SYSTEM_BLOCKED",
-      "price": 0.02198,
-      "reasons": [
-        "DISCOVERY_SCORE_WEAK"
-      ],
-      "evidence": {
-        "asset": "ORDER",
-        "score": 1.6545,
-        "independent": 2,
-        "btc_rel_1h": -0.0188,
-        "btc_rel_4h": 0.3647,
-        "rel_accel": -0.11,
-        "spread_bps": null,
-        "bid_depth_2pct_usdt": null,
-        "ask_depth_2pct_usdt": null,
-        "buy_slippage_bps": null,
-        "estimated_rr": null,
-        "supply_verified": false,
-        "supply_status": null,
-        "supply_confirmed_major_risk": false,
-        "return_1h": 0.0,
-        "return_4h": -1.1246,
-        "blockers": [
-          "VENUE_SPECIFIC_EXECUTION_AND_MONITOR_NOT_INTEGRATED",
-          "ASSET_IDENTITY_SOURCE_UNAVAILABLE",
-          "LIVE_ORDERBOOK_MISSING"
-        ],
-        "signal_evidence": {
-          "generation_id": "20261209T215519685831Z",
-          "observed_at_utc": "2026-12-09T22:01:52.145520+00:00",
-          "evidence_id": "1156bf3dda3475c48416e143eb90578a3c999622e2f0f02d4401baecc9bc9933"
-        },
-        "book_observed_at_utc": null
-      },
-      "tranches": 0,
-      "notional_usdt": 0
-    },
     {
       "at": "2026-12-09T22:03:14.148912+00:00",
       "shadow_id": null,
@@ -72790,6 +72450,474 @@
       },
       "tranches": 1,
       "notional_usdt": 1000
+    },
+    {
+      "at": "2026-12-10T10:24:26.738763+00:00",
+      "shadow_id": "SHV2-20261003T230244-NEXO-8dc4a0",
+      "asset": "NEXO",
+      "action": "HOLD",
+      "price": 0.543,
+      "reasons": [
+        "SCORE_WEAK",
+        "BLOCKER:ASSET_IDENTITY_NOT_CORROBORATED",
+        "POSITION_HEALTH_WEAKENING",
+        "SCORE_WEAK"
+      ],
+      "evidence": {
+        "asset": "NEXO",
+        "score": 3.56,
+        "independent": 3,
+        "btc_rel_1h": 0.4026,
+        "btc_rel_4h": 2.5457,
+        "rel_accel": -0.2338,
+        "spread_bps": 18.433,
+        "bid_depth_2pct_usdt": 50904.89,
+        "ask_depth_2pct_usdt": 36740.74,
+        "buy_slippage_bps": 33.341,
+        "estimated_rr": 1.628,
+        "supply_verified": false,
+        "supply_status": "MATERIAL_NONCIRCULATING_SUPPLY_REQUIRES_UNLOCK_RESEARCH",
+        "supply_confirmed_major_risk": false,
+        "return_1h": 0.9311,
+        "return_4h": 0.9311,
+        "blockers": [
+          "ASSET_IDENTITY_NOT_CORROBORATED"
+        ],
+        "signal_evidence": {
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "evidence_id": "c6de97f3ceec34dc96e3ff3fa0c67a0e2b0d86d0ab7b8d8bb05d2f67383240fe"
+        },
+        "book_observed_at_utc": "2026-12-10T10:24:26.290365+00:00"
+      },
+      "tranches": 2,
+      "notional_usdt": 2000.0
+    },
+    {
+      "at": "2026-12-10T10:24:26.738763+00:00",
+      "shadow_id": "SHV2-20261005T070625-GIGGLE-267291",
+      "asset": "GIGGLE",
+      "action": "HOLD",
+      "price": 16.11,
+      "reasons": [
+        "SCORE_WEAK",
+        "INSUFFICIENT_INDEPENDENT_SIGNALS",
+        "BTC_RELATIVE_WEAK",
+        "RELATIVE_MOMENTUM_DECELERATING",
+        "DEPTH_INSUFFICIENT",
+        "POSITION_HEALTH_WEAKENING",
+        "SCORE_WEAK",
+        "SIGNALS_WEAK",
+        "RELATIVE_MOMENTUM_DECELERATING"
+      ],
+      "evidence": {
+        "asset": "GIGGLE",
+        "score": 0.3883,
+        "independent": 0,
+        "btc_rel_1h": -1.2067,
+        "btc_rel_4h": 0.3883,
+        "rel_accel": -1.3038,
+        "spread_bps": 12.407,
+        "bid_depth_2pct_usdt": 27504.05,
+        "ask_depth_2pct_usdt": 36729.88,
+        "buy_slippage_bps": 13.503,
+        "estimated_rr": 1.8,
+        "supply_verified": false,
+        "supply_status": "UNKNOWN",
+        "supply_confirmed_major_risk": false,
+        "return_1h": -0.6782,
+        "return_4h": -1.2262,
+        "blockers": [],
+        "signal_evidence": {
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "evidence_id": "bd7e8ac4c2f6ab26b47f4a5247f5f2b10881f68360e09e02ce6908aad3fe3667"
+        },
+        "book_observed_at_utc": "2026-12-10T10:24:25.850016+00:00"
+      },
+      "tranches": 2,
+      "notional_usdt": 2000.0
+    },
+    {
+      "at": "2026-12-10T10:24:26.738763+00:00",
+      "shadow_id": "SHV2-20261005T102019-ENJ-7276ab",
+      "asset": "ENJ",
+      "action": "HOLD",
+      "price": 0.01613,
+      "reasons": [
+        "SCORE_WEAK",
+        "DEPTH_INSUFFICIENT",
+        "BLOCKER:ASSET_IDENTITY_NOT_CORROBORATED",
+        "POSITION_HEALTH_STRONG"
+      ],
+      "evidence": {
+        "asset": "ENJ",
+        "score": 7.1416,
+        "independent": 4,
+        "btc_rel_1h": 1.1739,
+        "btc_rel_4h": 3.2529,
+        "rel_accel": 0.3607,
+        "spread_bps": 12.399,
+        "bid_depth_2pct_usdt": 19075.05,
+        "ask_depth_2pct_usdt": 12541.08,
+        "buy_slippage_bps": 23.9,
+        "estimated_rr": 1.727,
+        "supply_verified": false,
+        "supply_status": "UNKNOWN",
+        "supply_confirmed_major_risk": false,
+        "return_1h": 1.7024,
+        "return_4h": 1.6383,
+        "blockers": [
+          "ASSET_IDENTITY_NOT_CORROBORATED"
+        ],
+        "signal_evidence": {
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "evidence_id": "52c969b01e90fb80c98537a58b2034dfdd41aaf7926fd13a21d65182ab06f8d4"
+        },
+        "book_observed_at_utc": "2026-12-10T10:24:25.846030+00:00"
+      },
+      "tranches": 2,
+      "notional_usdt": 2000.0
+    },
+    {
+      "at": "2026-12-10T10:24:26.738763+00:00",
+      "shadow_id": "SHV2-20261011T232823-ONDO-513505",
+      "asset": "ONDO",
+      "action": "HOLD",
+      "price": 0.2271,
+      "reasons": [
+        "SCORE_WEAK",
+        "INSUFFICIENT_INDEPENDENT_SIGNALS",
+        "BTC_RELATIVE_WEAK",
+        "RELATIVE_MOMENTUM_DECELERATING",
+        "BLOCKER:ASSET_IDENTITY_NOT_CORROBORATED",
+        "POSITION_HEALTH_WEAKENING",
+        "SCORE_WEAK",
+        "SIGNALS_WEAK",
+        "RELATIVE_MOMENTUM_DECELERATING"
+      ],
+      "evidence": {
+        "asset": "ONDO",
+        "score": 0.2673,
+        "independent": 0,
+        "btc_rel_1h": -1.2719,
+        "btc_rel_4h": 0.2673,
+        "rel_accel": -1.3387,
+        "spread_bps": 4.404,
+        "bid_depth_2pct_usdt": 250963.52,
+        "ask_depth_2pct_usdt": 153891.36,
+        "buy_slippage_bps": 4.959,
+        "estimated_rr": 1.827,
+        "supply_verified": false,
+        "supply_status": "MATERIAL_NONCIRCULATING_SUPPLY_REQUIRES_UNLOCK_RESEARCH",
+        "supply_confirmed_major_risk": false,
+        "return_1h": -0.7433,
+        "return_4h": -1.3472,
+        "blockers": [
+          "ASSET_IDENTITY_NOT_CORROBORATED"
+        ],
+        "signal_evidence": {
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "evidence_id": "30834bd96a50c8141599596394d610a6648fc263e9a072911ff050b05c399315"
+        },
+        "book_observed_at_utc": "2026-12-10T10:24:26.292267+00:00"
+      },
+      "tranches": 2,
+      "notional_usdt": 2000
+    },
+    {
+      "at": "2026-12-10T10:24:26.738763+00:00",
+      "shadow_id": "SHV2-20261014T172617-AVNT-f9bc48",
+      "asset": "AVNT",
+      "action": "HOLD",
+      "price": 0.0517,
+      "reasons": [
+        "SCORE_WEAK",
+        "INSUFFICIENT_INDEPENDENT_SIGNALS",
+        "BTC_RELATIVE_WEAK",
+        "RELATIVE_MOMENTUM_DECELERATING",
+        "DEPTH_INSUFFICIENT",
+        "BLOCKER:ASSET_IDENTITY_NOT_CORROBORATED",
+        "POSITION_HEALTH_WEAKENING",
+        "SCORE_WEAK",
+        "SIGNALS_WEAK",
+        "BTC_RELATIVE_NEGATIVE",
+        "RELATIVE_MOMENTUM_DECELERATING"
+      ],
+      "evidence": {
+        "asset": "AVNT",
+        "score": 0.1637,
+        "independent": 1,
+        "btc_rel_1h": -1.8644,
+        "btc_rel_4h": -1.022,
+        "rel_accel": -1.6089,
+        "spread_bps": 38.685,
+        "bid_depth_2pct_usdt": 16942.8,
+        "ask_depth_2pct_usdt": 13479.34,
+        "buy_slippage_bps": 28.346,
+        "estimated_rr": 1.682,
+        "supply_verified": false,
+        "supply_status": "UNKNOWN",
+        "supply_confirmed_major_risk": false,
+        "return_1h": -1.3359,
+        "return_4h": -2.6365,
+        "blockers": [
+          "ASSET_IDENTITY_NOT_CORROBORATED"
+        ],
+        "signal_evidence": {
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "evidence_id": "617776a127f6881dc34fc03e37761e4001cc611a1e6cfaa65775603649ac1ecf"
+        },
+        "book_observed_at_utc": "2026-12-10T10:24:26.290927+00:00"
+      },
+      "tranches": 1,
+      "notional_usdt": 1000
+    },
+    {
+      "at": "2026-12-10T10:24:26.738763+00:00",
+      "shadow_id": "SHV2-20261020T150741-AAVE-2b2e65",
+      "asset": "AAVE",
+      "action": "HOLD",
+      "price": 92.36,
+      "reasons": [
+        "SCORE_WEAK",
+        "INSUFFICIENT_INDEPENDENT_SIGNALS",
+        "BTC_RELATIVE_WEAK",
+        "BLOCKER:ASSET_IDENTITY_NOT_CORROBORATED",
+        "POSITION_HEALTH_WEAKENING",
+        "SCORE_WEAK",
+        "SIGNALS_WEAK"
+      ],
+      "evidence": {
+        "asset": "AAVE",
+        "score": 1.5247,
+        "independent": 1,
+        "btc_rel_1h": -0.4201,
+        "btc_rel_4h": 1.2155,
+        "rel_accel": -0.724,
+        "spread_bps": 2.166,
+        "bid_depth_2pct_usdt": 161339.42,
+        "ask_depth_2pct_usdt": 118480.52,
+        "buy_slippage_bps": 1.997,
+        "estimated_rr": 1.824,
+        "supply_verified": false,
+        "supply_status": "MATERIAL_NONCIRCULATING_SUPPLY_REQUIRES_UNLOCK_RESEARCH",
+        "supply_confirmed_major_risk": false,
+        "return_1h": 0.1084,
+        "return_4h": -0.399,
+        "blockers": [
+          "ASSET_IDENTITY_NOT_CORROBORATED"
+        ],
+        "signal_evidence": {
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "evidence_id": "bf9276916f3a001ae2204baf227f89541954e4e90647504c5f860e8e3e4d5795"
+        },
+        "book_observed_at_utc": "2026-12-10T10:24:26.735034+00:00"
+      },
+      "tranches": 1,
+      "notional_usdt": 1000
+    },
+    {
+      "at": "2026-12-10T10:24:26.738763+00:00",
+      "shadow_id": "SHV2-20261020T150741-AAVE-2b2e65",
+      "asset": "AAVE",
+      "action": "HOLD",
+      "price": 92.36,
+      "reasons": [
+        "PROFIT_PROTECTION_BLOCKED_NET_NONPOSITIVE"
+      ],
+      "evidence": {
+        "asset": "AAVE",
+        "score": 1.5247,
+        "independent": 1,
+        "btc_rel_1h": -0.4201,
+        "btc_rel_4h": 1.2155,
+        "rel_accel": -0.724,
+        "spread_bps": 2.166,
+        "bid_depth_2pct_usdt": 161339.42,
+        "ask_depth_2pct_usdt": 118480.52,
+        "buy_slippage_bps": 1.997,
+        "estimated_rr": 1.824,
+        "supply_verified": false,
+        "supply_status": "MATERIAL_NONCIRCULATING_SUPPLY_REQUIRES_UNLOCK_RESEARCH",
+        "supply_confirmed_major_risk": false,
+        "return_1h": 0.1084,
+        "return_4h": -0.399,
+        "blockers": [
+          "ASSET_IDENTITY_NOT_CORROBORATED"
+        ],
+        "signal_evidence": {
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "evidence_id": "bf9276916f3a001ae2204baf227f89541954e4e90647504c5f860e8e3e4d5795"
+        },
+        "book_observed_at_utc": "2026-12-10T10:24:26.735034+00:00",
+        "profit_protection_review": {
+          "armed": true,
+          "raw_pct": -40.96516458932567,
+          "mfe_pct": 2.3266,
+          "giveback_pct": 43.291764589325666,
+          "protect_floor_pct": 0.55,
+          "exit": true,
+          "arm_provenance": "HISTORICAL_MFE_RECALCULATION_ONLY",
+          "historical_execution_window": "UNVERIFIABLE_HISTORICAL_EXECUTION_WINDOW",
+          "observed_at_utc": "2026-12-10T10:24:26.738763+00:00",
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "reference_price": 92.36,
+          "net_pnl_usdt": -410.9493262963466,
+          "fee_bps_per_side": 10,
+          "tranche_cost_inputs": [
+            {
+              "price": 156.45,
+              "notional_usdt": 1000,
+              "buy_slippage_bps": 2.008
+            }
+          ],
+          "sell_cost_model": "REFERENCE_PRICE_WITH_SELL_FEE_ONLY",
+          "sell_spread_and_slippage_modelled": false
+        }
+      },
+      "tranches": 1,
+      "notional_usdt": 1000
+    },
+    {
+      "at": "2026-12-10T10:24:26.738763+00:00",
+      "shadow_id": "SHV2-20261029T215204-BFUSD-1f4972",
+      "asset": "BFUSD",
+      "action": "HOLD",
+      "price": 0.9994,
+      "reasons": [
+        "SCORE_WEAK",
+        "INSUFFICIENT_INDEPENDENT_SIGNALS",
+        "POSITION_HEALTH_WEAKENING",
+        "SCORE_WEAK",
+        "SIGNALS_WEAK"
+      ],
+      "evidence": {
+        "asset": "BFUSD",
+        "score": 1.6146,
+        "independent": 1,
+        "btc_rel_1h": -0.5285,
+        "btc_rel_4h": 1.6146,
+        "rel_accel": -0.9322,
+        "spread_bps": 1.001,
+        "bid_depth_2pct_usdt": 6556156.27,
+        "ask_depth_2pct_usdt": 30521746.39,
+        "buy_slippage_bps": 1.83,
+        "estimated_rr": 1.85,
+        "supply_verified": true,
+        "supply_status": "CURRENT_SUPPLY_EFFECTIVELY_FULLY_CIRCULATING",
+        "supply_confirmed_major_risk": false,
+        "return_1h": 0.0,
+        "return_4h": 0.0,
+        "blockers": [],
+        "signal_evidence": {
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "evidence_id": "e540df09b8962ff8c5b8b01644825c4546e92b045f14a74209870e77251779f5"
+        },
+        "book_observed_at_utc": "2026-12-10T10:24:26.295620+00:00"
+      },
+      "tranches": 1,
+      "notional_usdt": 1000
+    },
+    {
+      "at": "2026-12-10T10:24:26.738763+00:00",
+      "shadow_id": "SHV2-20261030T155947-PHA-df42ad",
+      "asset": "PHA",
+      "action": "HOLD",
+      "price": 0.0252,
+      "reasons": [
+        "SCORE_WEAK",
+        "INSUFFICIENT_INDEPENDENT_SIGNALS",
+        "BTC_RELATIVE_WEAK",
+        "RELATIVE_MOMENTUM_DECELERATING",
+        "DEPTH_INSUFFICIENT",
+        "POSITION_HEALTH_WEAKENING",
+        "SCORE_WEAK",
+        "SIGNALS_WEAK",
+        "BTC_RELATIVE_NEGATIVE",
+        "RELATIVE_MOMENTUM_DECELERATING"
+      ],
+      "evidence": {
+        "asset": "PHA",
+        "score": 0.0,
+        "independent": 0,
+        "btc_rel_1h": -1.3159,
+        "btc_rel_4h": -0.711,
+        "rel_accel": -1.1382,
+        "spread_bps": 39.604,
+        "bid_depth_2pct_usdt": 44057.14,
+        "ask_depth_2pct_usdt": 22512.42,
+        "buy_slippage_bps": 19.802,
+        "estimated_rr": 1.699,
+        "supply_verified": false,
+        "supply_status": "UNKNOWN",
+        "supply_confirmed_major_risk": false,
+        "return_1h": -0.7874,
+        "return_4h": -2.3256,
+        "blockers": [],
+        "signal_evidence": {
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "evidence_id": "5d1e6f4eae65d33ecffe24440fbf0878206a3e66bd73f6f96ec94d884e0906a8"
+        },
+        "book_observed_at_utc": "2026-12-10T10:24:25.851199+00:00"
+      },
+      "tranches": 1,
+      "notional_usdt": 1000
+    },
+    {
+      "at": "2026-12-10T10:24:26.738763+00:00",
+      "shadow_id": "SHV2-20261031T005100-RENDER-881596",
+      "asset": "RENDER",
+      "action": "HOLD",
+      "price": 1.102,
+      "reasons": [
+        "SCORE_WEAK",
+        "INSUFFICIENT_INDEPENDENT_SIGNALS",
+        "BTC_RELATIVE_WEAK",
+        "RELATIVE_MOMENTUM_DECELERATING",
+        "BLOCKER:ASSET_IDENTITY_NOT_CORROBORATED",
+        "POSITION_HEALTH_WEAKENING",
+        "SCORE_WEAK",
+        "SIGNALS_WEAK",
+        "BTC_RELATIVE_NEGATIVE",
+        "RELATIVE_MOMENTUM_DECELERATING"
+      ],
+      "evidence": {
+        "asset": "RENDER",
+        "score": 0.0,
+        "independent": 0,
+        "btc_rel_1h": -2.573,
+        "btc_rel_4h": -1.1215,
+        "rel_accel": -2.2926,
+        "spread_bps": 9.07,
+        "bid_depth_2pct_usdt": 319899.61,
+        "ask_depth_2pct_usdt": 286763.32,
+        "buy_slippage_bps": 6.297,
+        "estimated_rr": 1.824,
+        "supply_verified": false,
+        "supply_status": "MATERIAL_NONCIRCULATING_SUPPLY_REQUIRES_UNLOCK_RESEARCH",
+        "supply_confirmed_major_risk": false,
+        "return_1h": -2.0444,
+        "return_4h": -2.7361,
+        "blockers": [
+          "ASSET_IDENTITY_NOT_CORROBORATED"
+        ],
+        "signal_evidence": {
+          "generation_id": "MONITOR_20261210T102415296386Z",
+          "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+          "evidence_id": "74daad899327d49be7a8e5bcb7cc83a3cbaec98a0ae8320b86d297a4d5c99952"
+        },
+        "book_observed_at_utc": "2026-12-10T10:24:25.846871+00:00"
+      },
+      "tranches": 1,
+      "notional_usdt": 1000
     }
   ],
   "overfilter_guard_status": "NORMAL",
@@ -72858,7 +72986,7 @@
     "币安人生",
     "牛来"
   ],
-  "decision_history_truncated": 206101,
+  "decision_history_truncated": 206111,
   "excluded_non_crypto_decisions": [
     {
       "at": "2026-10-03T22:44:31.564845+00:00",
@@ -212222,9 +212350,9 @@
       "SYSTEMIC_EVIDENCE_NORMAL"
     ],
     "entered_at_utc": "2026-12-06T10:55:50.869079+00:00",
-    "updated_at_utc": "2026-12-10T07:59:13.314455+00:00",
-    "last_observation_id": "6dda497928be9fcdd28d7dc9feddd98f4b812bbfd00100ecdf2888254485ac23",
-    "last_observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
+    "updated_at_utc": "2026-12-10T10:24:26.738763+00:00",
+    "last_observation_id": "69ddf478137dd2ae0e2055500ebb05e26867952c7bc1c9546eebfdaa912636e9",
+    "last_observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
     "recovery_observations": 0,
     "recovery_required": 4,
     "recovery_mode": false,
@@ -212233,42 +212361,42 @@
     "risk_release_fraction": 1.0,
     "evidence": {
       "schema": "hunter_systemic_risk_evidence_v1",
-      "observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
-      "observation_id": "6dda497928be9fcdd28d7dc9feddd98f4b812bbfd00100ecdf2888254485ac23",
-      "scan_generation_id": "MONITOR_20261210T075857518268Z",
-      "scan_as_of_utc": "2026-12-10T07:58:57.518268+00:00",
+      "observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
+      "observation_id": "69ddf478137dd2ae0e2055500ebb05e26867952c7bc1c9546eebfdaa912636e9",
+      "scan_generation_id": "MONITOR_20261210T102415296386Z",
+      "scan_as_of_utc": "2026-12-10T10:24:15.296386+00:00",
       "scan_fresh": true,
       "btc_short": {
-        "return_5m_pct": -0.0267,
-        "return_15m_pct": 0.1337,
-        "return_1h_pct": -0.4955,
-        "last_completed_close_utc": "2026-12-10T07:54:59.999000+00:00"
+        "return_5m_pct": 0.0108,
+        "return_15m_pct": -0.1595,
+        "return_1h_pct": 0.224,
+        "last_completed_close_utc": "2026-12-10T10:19:59.999000+00:00"
       },
       "btc_fetch_error": null,
       "breadth": {
         "sample_count": 728,
-        "negative_fraction": 0.2788,
-        "loss_5pct_fraction": 0.1016,
-        "loss_10pct_fraction": 0.0659
+        "negative_fraction": 0.4492,
+        "loss_5pct_fraction": 0.1154,
+        "loss_10pct_fraction": 0.0687
       },
       "liquidity": {
         "fresh_sample_count": 80,
-        "catastrophic_fraction": 0.0,
+        "catastrophic_fraction": 0.0125,
         "hard_spread_bps": 200.0,
         "hard_min_depth_usdt": 5000.0
       },
       "stablecoins": {
         "prices": {
           "USDCUSDT": 1.00044,
-          "FDUSDUSDT": 0.9968,
-          "TUSDUSDT": 0.9996
+          "FDUSDUSDT": 0.9965,
+          "TUSDUSDT": 0.9995
         },
         "deviation_pct": {
           "USDCUSDT": 0.044,
-          "FDUSDUSDT": 0.32,
-          "TUSDUSDT": 0.04
+          "FDUSDUSDT": 0.35,
+          "TUSDUSDT": 0.05
         },
-        "max_deviation_pct": 0.32,
+        "max_deviation_pct": 0.35,
         "fetch_error": null
       },
       "missing_or_stale": [],
@@ -212403,11 +212531,11 @@
       "09a927c7edfcc96f0de191fc24fe97740bd652e086d504e0516cbf5f86b63fb2",
       "0c27be23e663c372f20496d011136889533a6be16bd4bb34f68f8d79a483446d"
     ],
-    "last_recovery_seen_at_utc": "2026-12-10T07:59:13.314455+00:00",
-    "last_recovery_seen_observed_at_utc": "2026-12-10T07:58:57.518268+00:00",
+    "last_recovery_seen_at_utc": "2026-12-10T10:24:26.738763+00:00",
+    "last_recovery_seen_observed_at_utc": "2026-12-10T10:24:15.296386+00:00",
     "last_recovery_counted_observed_at_utc": "2026-12-06T10:55:40.438867+00:00"
   },
-  "active_observation_generation_id": "MONITOR_20261210T075857518268Z",
+  "active_observation_generation_id": "MONITOR_20261210T102415296386Z",
   "circuit_breaker": {
     "status": "NORMAL",
     "consecutive_loss_exits": 0,
@@ -214235,7 +214363,7 @@
     "streak_start_sequence": 1,
     "pending_principal_usdt": 0.0,
     "rolling_realized_loss_usdt": 0.0,
-    "evaluated_at_utc": "2026-12-10T07:59:13.314455+00:00",
+    "evaluated_at_utc": "2026-12-10T10:24:26.738763+00:00",
     "loss_threshold_met": false,
     "market_confirmation": {
       "state": "NOT_BAD",
@@ -214243,7 +214371,7 @@
       "btc_rapid_drop": false,
       "broad_altcoin_weakness": false,
       "confirmed": false,
-      "observation_id": "6dda497928be9fcdd28d7dc9feddd98f4b812bbfd00100ecdf2888254485ac23"
+      "observation_id": "69ddf478137dd2ae0e2055500ebb05e26867952c7bc1c9546eebfdaa912636e9"
     }
   }
 }
