@@ -47,9 +47,28 @@ def batch_market(wanted):
   if math.isfinite(p) and p>0 and math.isfinite(ch):out[a]={"reference_price":p,"change_24h_pct":ch}
  return out
 def v1_review():
+ # Same EARLY-based review the hourly V1 lane manages with. If it cannot be
+ # built, fall back to the shared review (the pre-2026-12-16 monitor input).
  try:
   _,review=v1.load_early_into_review();return review
- except (OSError,ValueError,KeyError):return load(REVIEW)
+ except (OSError,ValueError,KeyError,RuntimeError):return load(REVIEW)
+# Old microstructure failures must be replaced by a fresh monitor snapshot.
+MANAGEMENT_MARKET_FLAGS={"LIVE_ORDERBOOK_MISSING","LIVE_ORDERBOOK_STALE","LIVE_ORDERBOOK_INVALID","SPREAD_EXCEEDS_50_BPS","DEPTH_BELOW_30K_USDT","BTC_RELATIVE_SIGNAL_MISSING","SIGNAL_EVIDENCE_STALE"}
+MANAGEMENT_REFRESH_KEYS=("signal","signal_evidence","execution_scenario","management_only","management_refresh_error")
+def overlay_management_refresh(base,refreshed,refresh):
+ """Apply this run's management evidence refresh to another lane's review."""
+ import copy
+ base=copy.deepcopy(base or {});by={x.get("asset"):x for x in base.get("candidates") or [] if x.get("asset")}
+ fresh_rows={x.get("asset"):x for x in (refreshed or {}).get("candidates") or []}
+ for a in refresh.get("attempted") or []:
+  row=fresh_rows.get(a)
+  if not row or not (row.get("management_only") or row.get("management_refresh_error")):continue
+  c=by.setdefault(a,{"asset":a,"blockers":[]})
+  for key in MANAGEMENT_REFRESH_KEYS:
+   if key in row:c[key]=copy.deepcopy(row[key])
+  if row.get("management_only"):c["blockers"]=[b for b in c.get("blockers") or [] if b not in MANAGEMENT_MARKET_FLAGS]
+ base["candidates"]=list(by.values())
+ return base
 def crypto_exclusions():
  u=load(UNIVERSE);xs=(((u.get("venue_status") or {}).get("binance") or {}).get("excluded_bstocks") or [])
  if not xs: raise RuntimeError("CRYPTO_SCOPE_BSTOCK_CLASSIFICATION_MISSING")
@@ -58,7 +77,7 @@ def configure_lane(v1_mode):
  if v1_mode:
   v1.configure_v1();return
  eng.STATE=V2;eng.SUMMARY=V2_SUMMARY;eng.GUARD=V2_GUARD;eng.CAPITAL_POOL_USDT=LANES["V2"]["capital_pool_usdt"];eng.ENTRY_MODE=LANES["V2"]["entry_mode"];eng.DISCOVERY_MIN_SCORE=LANES["V2"]["discovery_min_score"];eng.DISCOVERY_MIN_INDEPENDENT=C["DISCOVERY_MIN_INDEPENDENT"];eng.STRATEGY_ID=LANES["V2"]["strategy"];eng.ID_PREFIX="SHV2";eng.EVENT_PREFIX="SHADOW_V2"
-def run_lane(path,label,market,review,liq,supply,now,v1_mode=False,excluded=None,regime_scan=None,risk_evidence=None):
+def run_lane(path,label,market,review,liq,supply,now,v1_mode=False,excluded=None,regime_scan=None,risk_evidence=None,refresh_period_seconds=None):
  state=load(path);excluded=set(excluded or [])
  phase='v1' if v1_mode else 'v2'
  # Both lanes get their own bounded observation budget in this shared process.
@@ -66,6 +85,8 @@ def run_lane(path,label,market,review,liq,supply,now,v1_mode=False,excluded=None
  quarantine=eng.quarantine_non_crypto_history(state,excluded)
  before={p.get("asset"):len(p.get("tranches") or []) for p in state.get("open_positions") or []}
  configure_lane(v1_mode)
+ # degraded_cycles continuity follows this lane's real refresh cadence.
+ eng.HEALTH_REFRESH_PERIOD_SECONDS=(refresh_period_seconds if v1_mode and refresh_period_seconds else eng.MONITOR_INTERVAL_SECONDS)
  if risk_evidence is not None:eng.update_risk_controls(state,risk_evidence,now)
  scan={"coins":market,"as_of_utc":(regime_scan or {}).get('as_of_utc') or now.isoformat(),"generation_id":(regime_scan or {}).get("generation_id") or "MONITOR_"+now.strftime("%Y%m%dT%H%M%S%fZ")};btc=(market.get("BTC") or {}).get("reference_price")
  if not v1_mode:scan['venue_management']=(regime_scan or {}).get('venue_management') or {}
@@ -143,6 +164,16 @@ def management_selection(states,cursor,budget):
  count=min(max(0,budget-len(priority)),len(ordinary))
  selected=priority+[ordinary[(cursor+i)%len(ordinary)] for i in range(count)] if ordinary else priority
  return selected,(cursor+count)%len(ordinary) if ordinary else 0
+def v1_refresh_period_seconds(states,budget):
+ """Seconds between consecutive refreshes of one rotating V1 holding."""
+ priority=sorted({p['asset'] for st in states[1:] for p in st.get('open_positions',[]) if p.get('execution_venue')!='BYBIT_SPOT'})
+ ordinary=sorted({p['asset'] for st in states[:1] for p in st.get('open_positions',[])}-set(priority))
+ slots=max(0,budget-len(priority))
+ if not ordinary:return eng.MONITOR_INTERVAL_SECONDS
+ # With no free slot V1 is not rotated by the monitor at all; fall back to the
+ # widest real cadence (hourly V1 research) rather than resetting every run.
+ if slots==0:return 3600
+ return eng.MONITOR_INTERVAL_SECONDS*math.ceil(len(ordinary)/slots)
 
 def refresh_management_evidence(states,market,review,liq,now):
  """Refresh bounded rotating holdings, including names no longer EARLY. No entry path."""
@@ -181,15 +212,14 @@ def refresh_management_evidence(states,market,review,liq,now):
     c=by.setdefault(a,{"asset":a,"blockers":[]})
     c["signal"]=current[a];c["signal_evidence"]=stamp(a,generation,now.isoformat())
     c["execution_scenario"]=snapshot["execution_scenarios"].get("3000",{})
-    # Old microstructure failures must be replaced by this fresh snapshot.
-    market_flags={"LIVE_ORDERBOOK_MISSING","LIVE_ORDERBOOK_STALE","LIVE_ORDERBOOK_INVALID","SPREAD_EXCEEDS_50_BPS","DEPTH_BELOW_30K_USDT","BTC_RELATIVE_SIGNAL_MISSING","SIGNAL_EVIDENCE_STALE"}
-    c["blockers"]=[b for b in c.get("blockers") or [] if b not in market_flags]
+    c["blockers"]=[b for b in c.get("blockers") or [] if b not in MANAGEMENT_MARKET_FLAGS]
     c["management_only"]=True
    except Exception as exc:failures[a]="BOOK_REFRESH_FAILED:"+type(exc).__name__
  for a in failures:
   c=by.setdefault(a,{"asset":a,"blockers":[]});c["signal_evidence"]={};c["management_refresh_error"]=failures[a]
  review["candidates"]=list(by.values())
  return review,liq,{"generation_id":generation,"observed_at_utc":now.isoformat(),"attempted":selected,"failures":failures,
+                   "v1_refresh_period_seconds":v1_refresh_period_seconds(states,C["MONITOR_EVIDENCE_BATCH"]),
                    "observed_raw_books":raw_books,
                    "evidence_refresh_cursor":next_cursor,"policy_version":VERSION}
 
@@ -255,7 +285,10 @@ def main():
  # Evaluate after acquisitions finish: a just-fetched book must not appear to
  # come from the future relative to the scan's initial clock snapshot.
  evaluated_at=dt.datetime.now(dt.timezone.utc)
- results=[timed("v1_lifecycle",run_lane,V1,"SHADOW_V1",market,review,liq,supply,evaluated_at,True,excluded,regime_scan,risk_evidence),timed("v2_lifecycle",run_lane,V2,"SHADOW_V2",market,review,liq,supply,evaluated_at,False,excluded,regime_scan,risk_evidence)]
+ # V1 manages with its own EARLY-based review (as the hourly V1 lane does),
+ # carrying the same fresh management evidence; V2 keeps the shared review.
+ review_v1=overlay_management_refresh(timed('v1_review',v1_review),review,refresh)
+ results=[timed("v1_lifecycle",run_lane,V1,"SHADOW_V1",market,review_v1,liq,supply,evaluated_at,True,excluded,regime_scan,risk_evidence,refresh.get("v1_refresh_period_seconds")),timed("v2_lifecycle",run_lane,V2,"SHADOW_V2",market,review,liq,supply,evaluated_at,False,excluded,regime_scan,risk_evidence)]
  TIMINGS["monitor_total"]=round(time.perf_counter()-monitor_started,6)
  # Observe subscription drift after authoritative lifecycle updates. The resident
  # stream owns its 30-second subscription self-healing; this never writes its state.

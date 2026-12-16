@@ -112,6 +112,43 @@ class V2CapitalDecisionTests(unittest.TestCase):
   import datetime as dt
   e["book_observed_at_utc"]=dt.datetime.now(dt.timezone.utc).isoformat()
   self.assertEqual(position_health(p,e)[0],"HARD_INVALIDATION")
+ def test_degraded_streak_survives_v1_rotation_gap_but_not_missed_refreshes(self):
+  import datetime as dt
+  from unittest.mock import patch
+  e={"score":4,"independent":1,"btc_rel_1h":-1,"btc_rel_4h":-1,"rel_accel":-2,"spread_bps":10,"bid_depth_2pct_usdt":50000,"ask_depth_2pct_usdt":50000,"supply_confirmed_major_risk":False,"blockers":[]}
+  start=dt.datetime.now(dt.timezone.utc)
+  def run(gaps,period):
+   p={};out=[];t=start
+   with patch.object(eng,"HEALTH_REFRESH_PERIOD_SECONDS",period):
+    for i,gap in enumerate(gaps):
+     t=t+dt.timedelta(seconds=gap);e["signal_evidence"]=eng.stamp("X",str(i),t.isoformat())
+     out.append(position_health(p,e,t)[0])
+   return out
+  # V1 rotation: a holding is observed roughly every 10-11 minutes.
+  self.assertEqual(run([0,640,650],600),["WEAKENING","DEGRADED","THESIS_INVALIDATED"])
+  # The old hard-coded 600s reset would have restarted the streak every time.
+  self.assertEqual(run([0,640,650],300),["WEAKENING","WEAKENING","WEAKENING"])
+  # More than two refresh periods without an observation still resets.
+  self.assertEqual(run([0,640,1300],600),["WEAKENING","DEGRADED","WEAKENING"])
+ def test_hourly_observation_keeps_recorded_v1_refresh_period(self):
+  from unittest.mock import patch
+  self.assertEqual(eng.degrade_continuity_seconds({}),2*eng.MONITOR_INTERVAL_SECONDS)
+  self.assertEqual(eng.degrade_continuity_seconds({"last_health_refresh_period_seconds":600}),1200)
+  with patch.object(eng,"HEALTH_REFRESH_PERIOD_SECONDS",900):
+   self.assertEqual(eng.degrade_continuity_seconds({"last_health_refresh_period_seconds":600}),1800)
+ def test_stale_signal_still_checks_fresh_book_and_fatal_hard_invalidation(self):
+  import datetime as dt
+  now=dt.datetime.now(dt.timezone.utc);stale=(now-dt.timedelta(hours=3)).isoformat()
+  base={"score":12,"independent":3,"btc_rel_1h":2,"btc_rel_4h":3,"rel_accel":1,"spread_bps":10,"bid_depth_2pct_usdt":50000,"ask_depth_2pct_usdt":50000,
+        "supply_confirmed_major_risk":False,"blockers":[],"book_observed_at_utc":now.isoformat(),"signal_evidence":eng.stamp("X","old",stale)}
+  p={};self.assertEqual(position_health(p,dict(base),now),("EVIDENCE_PENDING",["SIGNAL_EVIDENCE_MISSING_OR_STALE"]))
+  for change,cause in (({"bid_depth_2pct_usdt":10},"CATASTROPHIC_DEPTH"),({"supply_confirmed_major_risk":True},"CONFIRMED_MAJOR_NEAR_TERM_SUPPLY_RISK"),
+                       ({"blockers":["CONTRACT_MISMATCH"]},"FATAL_IDENTITY_OR_CONTRACT:CONTRACT_MISMATCH")):
+   p={};health,reasons=position_health(p,dict(base,**change),now)
+   self.assertEqual(health,"HARD_INVALIDATION");self.assertIn(cause,reasons)
+   self.assertNotIn("last_health_generation_id",p)  # stale signal is not consumed
+  # A stale BOOK cannot create a liquidity hard exit.
+  p={};self.assertEqual(position_health(p,dict(base,bid_depth_2pct_usdt=10,book_observed_at_utc=stale),now)[0],"EVIDENCE_PENDING")
  def test_legacy_reset_breakout_without_source_evidence_is_unknown(self):
   state={"reentry_registry":{"X":{"last_exit_price":100,"post_exit_low":100,"reset_seen":False,"state":"POST_EXIT_OBSERVATION"}}}
   c={"asset":"X","signal":{"independent_signal_count":3,"btc_relative_1h_pct":2,"btc_relative_4h_pct":3,"relative_acceleration_pct":1}}

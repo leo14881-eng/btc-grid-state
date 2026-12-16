@@ -14,6 +14,34 @@ class PositionMonitorTests(unittest.TestCase):
    rotated.update(set(selected)-{'ENA','PENDLE'})
   self.assertEqual(len(rotated),200)
 
+ def test_v1_refresh_period_matches_rotation(self):
+  states=[{'open_positions':[{'asset':str(i)} for i in range(138)]},{'open_positions':[{'asset':'A%d'%i} for i in range(9)]}]
+  self.assertEqual(m.v1_refresh_period_seconds(states,80),600)  # 138 over 71 slots: every 2 runs
+  self.assertEqual(m.v1_refresh_period_seconds([{'open_positions':[{'asset':'X'}]},{}],80),300)
+  self.assertEqual(m.v1_refresh_period_seconds([{'open_positions':[{'asset':'X'}]},{'open_positions':[{'asset':'Y'}]}],1),3600)
+
+ def test_v1_lane_uses_v1_review_with_fresh_management_evidence(self):
+  v1={'candidates':[{'asset':'X','signal':{'score':1},'signal_evidence':{'generation_id':'early'},'blockers':['SPREAD_EXCEEDS_50_BPS','CONTRACT_MISMATCH'],'v1_only':True},
+                    {'asset':'E','signal':{'score':3},'blockers':[]}],'v1_source':'hunter-early-signals.json'}
+  refreshed={'candidates':[{'asset':'X','signal':{'score':9},'signal_evidence':{'generation_id':'MONITOR_1'},'management_only':True,'blockers':[]},
+                           {'asset':'F','signal_evidence':{},'management_refresh_error':'BOOK_REFRESH_FAILED:X'},
+                           {'asset':'V2ONLY','signal':{'score':7},'blockers':[]}]}
+  out=m.overlay_management_refresh(v1,refreshed,{'attempted':['X','F']})
+  by={c['asset']:c for c in out['candidates']}
+  self.assertEqual(out['v1_source'],'hunter-early-signals.json')
+  self.assertEqual(by['X']['signal'],{'score':9});self.assertTrue(by['X']['v1_only'])
+  self.assertEqual(by['X']['blockers'],['CONTRACT_MISMATCH'])
+  self.assertEqual(by['E']['signal'],{'score':3})
+  self.assertEqual(by['F']['management_refresh_error'],'BOOK_REFRESH_FAILED:X')
+  self.assertNotIn('V2ONLY',by)
+  self.assertEqual(v1['candidates'][0]['signal'],{'score':1})  # input untouched
+
+ def test_main_passes_v1_review_and_refresh_period_to_v1_lane(self):
+  import inspect
+  src=inspect.getsource(m.main)
+  self.assertIn('overlay_management_refresh(timed(\'v1_review\',v1_review),review,refresh)',src)
+  self.assertIn('run_lane,V1,"SHADOW_V1",market,review_v1',src)
+
  def test_assets_deduplicates_v1_v2(self):
   s=[{"open_positions":[{"asset":"A"},{"asset":"B"}]},{"open_positions":[{"asset":"A"}]}]
   self.assertEqual(m.assets(s),["A","B"])

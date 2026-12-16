@@ -47,6 +47,22 @@ MAX_EVENT_HISTORY=C["MAX_EVENT_HISTORY"]
 MAX_DEFERRED_HISTORY=C["MAX_DEFERRED_HISTORY"]
 MAX_CLOSED_HOT=C["MAX_CLOSED_HOT"]
 DEGRADE_CONFIRM_CYCLES=C["DEGRADE_CONFIRM_CYCLES"]
+# Health observations arrive on the 5-minute Position Monitor cadence
+# (.github/workflows/hunter-position-monitor.yml and deploy/hunter-server-schedules.md: */5).
+MONITOR_INTERVAL_SECONDS=300
+# Lane refresh period of one held position. V2 holdings are refreshed every
+# monitor run; the monitor overrides this with the actual V1 rotation period
+# (ceil(V1 holdings / free MONITOR_EVIDENCE_BATCH slots) runs), ~10 minutes.
+HEALTH_REFRESH_PERIOD_SECONDS=MONITOR_INTERVAL_SECONDS
+# degraded_cycles counts CONSECUTIVE weak observations. A gap longer than two
+# refresh periods means at least one whole scheduled refresh was missed; one
+# period of slack absorbs scheduler/rotation jitter (2 x 300s = the former 600s).
+DEGRADE_CONTINUITY_REFRESH_PERIODS=2
+def degrade_continuity_seconds(pos=None):
+ # The period recorded with the previous observation keeps the V1 rotation
+ # cadence when the next observation comes from a different runner (hourly).
+ stored=finite((pos or {}).get('last_health_refresh_period_seconds')) or 0
+ return max(HEALTH_REFRESH_PERIOD_SECONDS,stored)*DEGRADE_CONTINUITY_REFRESH_PERIODS
 HARD_SPREAD_BPS=C["HARD_SPREAD_BPS"]
 HARD_MIN_DEPTH_USDT=C["HARD_MIN_DEPTH_USDT"]
 REENTRY_PULLBACK_PCT=C["REENTRY_PULLBACK_PCT"]
@@ -654,11 +670,15 @@ def position_health(pos,e,now=None,systemic_level="NORMAL",confirmed_systemic_sh
  # after several consecutive multi-factor weak observations.
  old_state=pos.get('health_state')
  meta=e.get('signal_evidence') or {}
- if meta and not fresh(meta.get('observed_at_utc'),now or dt.datetime.now(dt.timezone.utc)):
-  return 'EVIDENCE_PENDING',['SIGNAL_EVIDENCE_MISSING_OR_STALE']
+ # Stale/old SIGNAL evidence only defers the signal-decay (weak) assessment.
+ # Hard invalidation reads the fresh order book and fatal supply/identity
+ # flags, so it is checked first (as it already was for absent signal meta).
+ signal_pending=None
  previous=pos.get('last_health_observed_at_utc')
- if meta and previous and parse(meta['observed_at_utc'])<=parse(previous):
-  return 'EVIDENCE_PENDING',['SIGNAL_EVIDENCE_NOT_NEWER']
+ if meta and not fresh(meta.get('observed_at_utc'),now or dt.datetime.now(dt.timezone.utc)):
+  signal_pending=['SIGNAL_EVIDENCE_MISSING_OR_STALE']
+ elif meta and previous and parse(meta['observed_at_utc'])<=parse(previous):
+  signal_pending=['SIGNAL_EVIDENCE_NOT_NEWER']
  hard=[]
  if e.get("supply_confirmed_major_risk"):hard.append("CONFIRMED_MAJOR_NEAR_TERM_SUPPLY_RISK")
  for b in e.get("blockers") or []:
@@ -677,11 +697,13 @@ def position_health(pos,e,now=None,systemic_level="NORMAL",confirmed_systemic_sh
   pos["systemic_liquidity_suppressed_reasons"]=liquidity_hard
  else:hard+=liquidity_hard
  if hard:
-  if meta.get('generation_id'):
+  # Stale/old signal metadata is never consumed as a new health observation.
+  if meta.get('generation_id') and not signal_pending:
    if pos.get('last_health_generation_id')==meta['generation_id']:return 'EVIDENCE_PENDING',['SIGNAL_EVIDENCE_ALREADY_CONSUMED']
    pos.update(last_health_generation_id=meta['generation_id'],last_health_evidence_id=meta.get('evidence_id'),last_health_observed_at_utc=meta.get('observed_at_utc'))
   pos["health_state"]="HARD_INVALIDATION";pos["health_reasons"]=hard
   return "HARD_INVALIDATION",hard
+ if signal_pending:return 'EVIDENCE_PENDING',signal_pending
  meta=e.get("signal_evidence") or {}
  if not meta.get("evidence_id") or not fresh(meta.get("observed_at_utc"),now or dt.datetime.now(dt.timezone.utc)):
   return "EVIDENCE_PENDING",["SIGNAL_EVIDENCE_MISSING_OR_STALE"]
@@ -691,8 +713,9 @@ def position_health(pos,e,now=None,systemic_level="NORMAL",confirmed_systemic_sh
  if not pos.get("last_health_evidence_id"):pos["degraded_cycles"]=0
  previous=pos.get("last_health_observed_at_utc")
  if previous and parse(meta["observed_at_utc"])<=parse(previous):return "EVIDENCE_PENDING",["SIGNAL_EVIDENCE_NOT_NEWER"]
- if previous and (parse(meta['observed_at_utc'])-parse(previous)).total_seconds()>600:pos['degraded_cycles']=0
+ if previous and (parse(meta['observed_at_utc'])-parse(previous)).total_seconds()>degrade_continuity_seconds(pos):pos['degraded_cycles']=0
  pos["last_health_evidence_id"]=meta["evidence_id"];pos["last_health_observed_at_utc"]=meta["observed_at_utc"]
+ pos["last_health_refresh_period_seconds"]=HEALTH_REFRESH_PERIOD_SECONDS
  pos["last_health_generation_id"]=meta.get("generation_id")
  weak=[]
  if e.get("score") is not None and e["score"]<DISCOVERY_MIN_SCORE:weak.append("SCORE_WEAK")
