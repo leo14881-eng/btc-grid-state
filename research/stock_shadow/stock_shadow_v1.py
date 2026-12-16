@@ -317,6 +317,22 @@ def entry_decision(m, spy=None, qqq=None):
     return {"ready":ready,"score":score,"reasons":reasons,"rejects":rejects,"metrics":metrics,"entry_structure":structure}
 
 
+def rebase_extrema_after_add(p,price,at):
+    """An ADD changes the cost basis, so MFE/MAE measured against the old basis
+    are no longer comparable to the new net return. Like Hunter's
+    lifecycle.protect capital_basis rebase, restart extrema and the profit
+    floor from the post-ADD basis; otherwise the 5m monitor sees a huge
+    stale MFE and sells the whole book as NET_PROFIT_GIVEBACK_V3 minutes later."""
+    r=net_pct(p,price)
+    previous={"mfe_net_pct":p.get("mfe_net_pct"),"mae_net_pct":p.get("mae_net_pct"),
+              "tranches":len(p["tranches"])-1}
+    p.update({"mfe_net_pct":r,"mae_net_pct":r,
+              "profit_protection_floor_net_pct":None,"profit_protection_signal":False,
+              "profit_giveback_pct_points":0.0,
+              "extrema_rebased_at":at,"extrema_rebase_reason":"ADD_COST_BASIS_CHANGED",
+              "extrema_before_rebase":previous})
+    return r
+
 def profit_floor_net_pct(mfe):
     """Dynamic positive net-profit floor. Returns None until protection is armed."""
     if mfe < ARM_NET_PCT: return None
@@ -629,9 +645,10 @@ def main():
                 "position_state":ps,"USER_ALERT_REQUIRED":True})
         if s in state["positions"] and len(p["tranches"]) > n:
             # Report the post-ADD book only after this position's V3 decisions.
-            # Keep r, extrema and lifecycle signals on their frozen decision basis.
+            # This cycle's decisions above used the frozen pre-ADD basis.
             p.update({"net_pnl_usdt":round(net_pnl(p,price),6),
                       "net_return_pct":round(net_pct(p,price),6)})
+            rebase_extrema_after_add(p,price,event_at)
     wins=[x for x in state["closed"] if x.get("realized_net_pnl_usdt",0)>0]; losses=[x for x in state["closed"] if x.get("realized_net_pnl_usdt",0)<=0]
     realized=sum(x.get("realized_net_pnl_usdt",0) for x in state["closed"])
     state["updated_at"]=now(); state["simulation_only"]=True

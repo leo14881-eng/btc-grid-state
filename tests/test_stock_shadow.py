@@ -956,9 +956,16 @@ def test_post_add_reporting_preserves_decisions_and_history(
         assert {k:v for k,v in saved.items() if k not in {'quote_status','quote_checked_at','valuation_status','quote_actions_allowed'}} == before[ss.STATE]['positions']['ADD']
         assert saved['quote_status']=='MISSING_QUOTE'
         return
-    # Extrema and all V3 lifecycle/exit inputs retain the pre-ADD observation.
-    assert saved['mfe_net_pct'] == max(10.0, before_return)
-    assert saved['mae_net_pct'] == min(-1.0, before_return)
+    # V3 lifecycle/exit inputs retain the pre-ADD observation; after an ADD the
+    # extrema are rebased onto the new cost basis (audit 2026-12-16 item 1).
+    if 'ADD' in expected and 'SELL' not in expected:
+        assert saved['mfe_net_pct'] == saved['mae_net_pct'] == ss.net_pct(saved, price)
+        assert saved['profit_protection_floor_net_pct'] is None
+        assert saved['extrema_before_rebase']['mfe_net_pct'] == max(10.0, before_return)
+        assert saved['extrema_before_rebase']['mae_net_pct'] == min(-1.0, before_return)
+    else:
+        assert saved['mfe_net_pct'] == max(10.0, before_return)
+        assert saved['mae_net_pct'] == min(-1.0, before_return)
     assert saved['position_state_v3']['net_return_pct'] == round(before_return, 6)
     if 'SELL' in expected:
         assert events[-1]['reason'] == 'REBOUND_PROFIT_EXIT_AFTER_DETERIORATION_V3'
@@ -2140,3 +2147,23 @@ def test_sec_gap_budget_rotates_after_attempts_without_refreshing_failed_evidenc
         assert calls == [5]  # Complete prior successes no longer consume gap slots.
     assert second["status"] == "PARTIAL"
     assert state.read_bytes() == original_state
+
+
+def test_add_rebases_mfe_so_monitor_does_not_sell_on_stale_basis():
+    # Position ran up +20% on the first tranche, then pulled back and ADDed.
+    p={"tranches":[{"price":100.0,"notional":1000.0}],"mfe_net_pct":20.0,"mae_net_pct":-1.0,
+       "profit_protection_floor_net_pct":15.0}
+    p["tranches"].append({"price":105.0,"notional":1000.0})
+    r=ss.rebase_extrema_after_add(p,106.0,"2026-12-16T15:00:00+00:00")
+    assert p["mfe_net_pct"] == r == p["mae_net_pct"]
+    assert p["profit_protection_floor_net_pct"] is None and p["profit_protection_signal"] is False
+    assert p["extrema_before_rebase"]["mfe_net_pct"] == 20.0
+    # The 5m monitor's floor is now computed from the post-ADD MFE only, so a
+    # small move on the new basis cannot trip NET_PROFIT_GIVEBACK_V3.
+    m=_load_position_monitor()
+    r_next=ss.net_pct(p,106.5); mfe=max(p["mfe_net_pct"],r_next)
+    floor=m.profit_floor_net_pct(mfe)
+    assert not (floor is not None and r_next>0 and r_next<=floor)
+    # Without the rebase the stale +20% MFE would have triggered the full SELL.
+    stale_floor=m.profit_floor_net_pct(20.0)
+    assert stale_floor is not None and 0 < r_next <= stale_floor
