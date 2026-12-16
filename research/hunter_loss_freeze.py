@@ -15,6 +15,11 @@ except ModuleNotFoundError as exc:
     import hunter_tail_risk as tail
 
 POLICY = "LOSS_AND_MARKET_V1"
+# L's rolling realized-loss window (docs/hunter-loss-freeze.md: "current six hours").
+LOSS_WINDOW_SECONDS = 6 * 3600
+# Hard bound on retained loss events after relevance pruning. Only reachable
+# with >2000 losing exits inside six hours or in one unbroken losing streak.
+MAX_LOSS_EVENTS = 2000
 
 
 def _fresh(value, now):
@@ -97,13 +102,14 @@ def _refresh(state, now):
     control = state["loss_control"]
     total = 0.0
     principal = 0.0
+    kept = []
     for event in control["loss_events"]:
         try:
             age = (now - tail.parse(event["at_utc"])).total_seconds()
             pnl = float(event["net_pnl_usdt"])
         except (KeyError, TypeError, ValueError):
             continue
-        in_window = 0 <= age <= 6 * 3600
+        in_window = 0 <= age <= LOSS_WINDOW_SECONDS
         if in_window and pnl < 0:
             total -= pnl
         sequence = int(event.get("loss_sequence") or 0)
@@ -113,6 +119,19 @@ def _refresh(state, now):
         if (pnl < 0 and sequence > control["episode_consumed_sequence"]
                 and (in_window or (age >= 0 and in_streak))):
             principal += float(event.get("released_notional_usdt") or 0)
+        # Retain only events a later evaluation can still use: inside (or not
+        # yet inside) the rolling window, or unconsumed members of the current
+        # streak. consumed_sequence and streak_start only move forward, so an
+        # aged-out event outside them can never count again. Unparseable rows
+        # never count and are dropped above.
+        streak_open = (control.get("streak_start_sequence") is not None
+                       and sequence >= control["streak_start_sequence"])
+        if age <= LOSS_WINDOW_SECONDS or (pnl < 0 and sequence > control["episode_consumed_sequence"] and streak_open):
+            kept.append(event)
+    if len(kept) > MAX_LOSS_EVENTS:
+        control["loss_events_truncated"] = int(control.get("loss_events_truncated") or 0) + len(kept) - MAX_LOSS_EVENTS
+        kept = kept[-MAX_LOSS_EVENTS:]
+    control["loss_events"] = kept
     control["pending_principal_usdt"] = round(principal, 2)
     control["rolling_realized_loss_usdt"] = round(total, 2)
     control["evaluated_at_utc"] = now.isoformat()

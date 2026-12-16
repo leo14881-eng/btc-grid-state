@@ -227,6 +227,82 @@ class SharedLossPolicyTests(unittest.TestCase):
         self.assertEqual(loss.quarantine(s), 0)
 
 
+def _unpruned_refresh(state, now):
+    """Pre-2026-12-16 _refresh (never trims loss_events), as the oracle."""
+    control = state["loss_control"]
+    total = 0.0
+    principal = 0.0
+    for event in control["loss_events"]:
+        try:
+            age = (now - tail.parse(event["at_utc"])).total_seconds()
+            pnl = float(event["net_pnl_usdt"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        in_window = 0 <= age <= 6 * 3600
+        if in_window and pnl < 0:
+            total -= pnl
+        sequence = int(event.get("loss_sequence") or 0)
+        in_streak = (control["consecutive_loss_exits"] >= 2
+                     and control.get("streak_start_sequence") is not None
+                     and sequence >= control["streak_start_sequence"])
+        if (pnl < 0 and sequence > control["episode_consumed_sequence"]
+                and (in_window or (age >= 0 and in_streak))):
+            principal += float(event.get("released_notional_usdt") or 0)
+    control["pending_principal_usdt"] = round(principal, 2)
+    control["rolling_realized_loss_usdt"] = round(total, 2)
+    control["evaluated_at_utc"] = now.isoformat()
+    control["loss_threshold_met"] = (
+        control["consecutive_loss_exits"] >= 2 or total >= 1000)
+    return control
+
+
+class LossEventPruningTests(unittest.TestCase):
+    KEYS = ("pending_principal_usdt", "rolling_realized_loss_usdt", "loss_threshold_met",
+            "consecutive_loss_exits", "exit_sequence", "episode_consumed_sequence", "streak_start_sequence")
+
+    def test_pruning_never_changes_freeze_decisions(self):
+        import random
+        for seed in range(40):
+            rng = random.Random(seed)
+            pruned, oracle = state(), state()
+            now = NOW
+            for step in range(120):
+                now += dt.timedelta(minutes=rng.choice((1, 5, 20, 60, 180, 400)))
+                shock = rng.random() < .25
+                op = rng.random()
+                pnl = -rng.choice((50, 300, 700, 1200)) if op < .55 else rng.choice((0, 25))
+                released = rng.choice((500, 1000))
+                for s, oracle_mode in ((pruned, False), (oracle, True)):
+                    e = market(now, oid=f"s{seed}-{step}", shock=shock)
+                    s["systemic_risk"] = {"level": "NORMAL", "raw_level": "NORMAL",
+                                          "last_observation_id": e["observation_id"], "evidence": e}
+                    with patch.object(loss, "_refresh", _unpruned_refresh) if oracle_mode else patch.object(loss, "POLICY", loss.POLICY):
+                        if op < .8:
+                            loss.record_loss_exit(s, pnl, "X", released, now, C)
+                        blocked = loss.risk_blocks_new(s, now)
+                    s["_blocked"] = blocked
+                with self.subTest(seed=seed, step=step):
+                    self.assertEqual(pruned["_blocked"], oracle["_blocked"])
+                    self.assertEqual({k: pruned["loss_control"].get(k) for k in self.KEYS},
+                                     {k: oracle["loss_control"].get(k) for k in self.KEYS})
+                    self.assertEqual(pruned.get("loss_freeze_episode"), oracle.get("loss_freeze_episode"))
+                    self.assertEqual(loss.quarantine(pruned), loss.quarantine(oracle))
+            self.assertLess(len(pruned["loss_control"]["loss_events"]), len(oracle["loss_control"]["loss_events"]))
+
+    def test_old_consumed_events_are_dropped_and_cap_is_enforced(self):
+        s = state()
+        record(s, -100, NOW)
+        record(s, 50, NOW)  # breaks the streak
+        loss.risk_blocks_new(s, NOW + dt.timedelta(hours=7))
+        self.assertEqual(s["loss_control"]["loss_events"], [])
+        s = state()
+        with patch.object(loss, "MAX_LOSS_EVENTS", 3):
+            for i in range(5):
+                record(s, -1, NOW + dt.timedelta(seconds=i))
+        self.assertEqual(len(s["loss_control"]["loss_events"]), 3)
+        self.assertEqual(s["loss_control"]["loss_events_truncated"], 2)
+
+
 class SharedLossProductionGateTests(unittest.TestCase):
     def test_direct_manager_and_allocator_share_qualified_gate(self):
         helper = CircuitProductionPathTests()
