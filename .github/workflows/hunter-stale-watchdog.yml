@@ -83,6 +83,9 @@ jobs:
           PY
       - name: Self-heal stale discovery or downstream by touching dedicated trigger
         if: ${{ steps.observe.outputs.discovery_stale == 'true' || steps.observe.outputs.downstream_stale == 'true' }}
+        # The trigger push is best effort; the explicit dispatch below is what
+        # reliably starts GitHub recovery and must still run if this fails.
+        continue-on-error: true
         run: |
           set -euo pipefail
           git fetch origin main
@@ -92,10 +95,23 @@ jobs:
           date -u +'%Y-%m-%dT%H:%M:%SZ' > .github/hunter-discovery-recovery-trigger
           git add .github/hunter-discovery-recovery-trigger
           git commit -m 'ops: self-heal stale Hunter discovery'
-          git push origin HEAD:main
-          echo 'HUNTER_WATCHDOG_RECOVERY_TRIGGER_PUSHED'
+          # Bounded retry: bot result pushes race this commit on main.
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo 'HUNTER_WATCHDOG_RECOVERY_TRIGGER_PUSHED'
+              exit 0
+            fi
+            echo "HUNTER_WATCHDOG_TRIGGER_PUSH_RETRY attempt=$attempt"
+            sleep $((attempt * 5))
+            git pull --rebase origin main || { git rebase --abort || true; }
+          done
+          echo 'HUNTER_WATCHDOG_TRIGGER_PUSH_FAILED'
+          exit 1
       - name: Self-heal stale position monitor by touching dedicated trigger
         if: ${{ steps.observe.outputs.monitor_stale == 'true' }}
+        # The trigger push is best effort; the explicit dispatch below is what
+        # reliably starts GitHub recovery and must still run if this fails.
+        continue-on-error: true
         run: |
           set -euo pipefail
           git fetch origin main
@@ -105,14 +121,24 @@ jobs:
           date -u +'%Y-%m-%dT%H:%M:%SZ' > .github/hunter-position-monitor-trigger
           git add .github/hunter-position-monitor-trigger
           git commit -m 'ops: self-heal stale Hunter position monitor'
-          git push origin HEAD:main
-          echo 'HUNTER_WATCHDOG_MONITOR_RECOVERY_TRIGGER_PUSHED'
+          # Bounded retry: bot result pushes race this commit on main.
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo 'HUNTER_WATCHDOG_MONITOR_RECOVERY_TRIGGER_PUSHED'
+              exit 0
+            fi
+            echo "HUNTER_WATCHDOG_TRIGGER_PUSH_RETRY attempt=$attempt"
+            sleep $((attempt * 5))
+            git pull --rebase origin main || { git rebase --abort || true; }
+          done
+          echo 'HUNTER_WATCHDOG_TRIGGER_PUSH_FAILED'
+          exit 1
 
       # GITHUB_TOKEN pushes are not a reliable downstream workflow trigger.
       # GitHub-hosted recovery uses workflow_dispatch; the Vultr local runner
       # skips these uses: steps and performs its own systemd recovery above.
       - name: Dispatch stale discovery workflow explicitly
-        if: ${{ steps.observe.outputs.discovery_stale == 'true' || steps.observe.outputs.downstream_stale == 'true' }}
+        if: ${{ !cancelled() && (steps.observe.outputs.discovery_stale == 'true' || steps.observe.outputs.downstream_stale == 'true') }}
         uses: actions/github-script@v7
         with:
           github-token: ${{ github.token }}
@@ -121,12 +147,13 @@ jobs:
               owner: context.repo.owner,
               repo: context.repo.repo,
               workflow_id: "hunter-cex-universe.yml",
-              ref: "main"
+              ref: "main",
+              inputs: { trigger_source: "watchdog" }
             });
             core.info("HUNTER_WATCHDOG_DISCOVERY_DISPATCHED");
 
       - name: Dispatch stale position monitor explicitly
-        if: ${{ steps.observe.outputs.monitor_stale == 'true' }}
+        if: ${{ !cancelled() && steps.observe.outputs.monitor_stale == 'true' }}
         uses: actions/github-script@v7
         with:
           github-token: ${{ github.token }}

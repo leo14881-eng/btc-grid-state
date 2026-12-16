@@ -13,6 +13,39 @@ from scripts import hunter_runtime_gate as gate
 
 
 class RuntimeGateTests(unittest.TestCase):
+ def test_watchdog_dispatched_discovery_bypasses_recent_vultr_skip(self):
+  now=dt.datetime(2026,10,6,tzinfo=dt.timezone.utc)
+  health={"schema":"hunter_runtime_job_health_v1","job":"discovery","status":"SUCCESS",
+          "source":"VULTR_SYSTEMD","main_readback_verified":True,"scan_generation_id":"g",
+          "completed_at_utc":(now-dt.timedelta(minutes=75)).isoformat(),"real_trading_enabled":False,
+          "capital_authority":"NONE_SHADOW_ONLY"}
+  config={"primary_jobs":{"discovery":True,"research":True}}
+  # 75 minutes: watchdog already calls it stale (>70) but the 90-minute skip holds.
+  self.assertFalse(gate.should_run("discovery",config,health,now,{"generation_id":"g"}))
+  for source in (None,"schedule","manual","workflow_dispatch","push"):
+   self.assertFalse(gate.should_run("discovery",config,health,now,{"generation_id":"g"},source))
+  self.assertTrue(gate.should_run("discovery",config,health,now,{"generation_id":"g"},"watchdog"))
+  research=dict(health,job="research")
+  self.assertFalse(gate.should_run("research",config,research,now,{"generation_id":"g"},"watchdog"))
+
+ def test_watchdog_workflows_wire_override_and_resilient_dispatch(self):
+  # Text/runner-parser checks only: no YAML dependency in offline CI.
+  universe=pathlib.Path(".github/workflows/hunter-cex-universe.yml").read_text()
+  self.assertIn("      trigger_source:\n",universe.split("  schedule:")[0])
+  self.assertIn("HUNTER_GATE_TRIGGER_SOURCE: ${{ inputs.trigger_source || github.event_name }}",universe)
+  steps={s.get("name"):s for s in runner.workflow_steps("watchdog")}
+  for name,step in steps.items():
+   if name and name.startswith("Self-heal"):
+    self.assertIs(step["continue-on-error"],True)
+    self.assertIn("for attempt in",step["run"]);self.assertIn("pull --rebase",step["run"])
+    self.assertTrue(runner.condition(step,{"monitor_stale":"true","discovery_stale":"true"}))
+   if name and name.startswith("Dispatch stale"):
+    self.assertTrue(step["if"].startswith("${{ !cancelled() && "))
+  watchdog=pathlib.Path(".github/workflows/hunter-stale-watchdog.yml").read_text()
+  dispatch=watchdog.split("Dispatch stale discovery workflow explicitly")[1].split("- name:")[0]
+  self.assertIn('trigger_source: "watchdog"',dispatch)
+  self.assertTrue(runner.workflow_steps("discovery"))
+
  def test_backups_remain_active_until_primary_verified(self):
   now=dt.datetime(2026,10,6,tzinfo=dt.timezone.utc)
   healthy={"schema":"hunter_runtime_job_health_v1","job":"research","status":"SUCCESS",

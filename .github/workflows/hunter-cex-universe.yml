@@ -2,6 +2,11 @@
 name: Hunter Multi-Venue Universe Scan
 on:
   workflow_dispatch:
+    inputs:
+      trigger_source:
+        description: 'Infrastructure trigger source only'
+        required: false
+        default: 'manual'
   schedule:
     - cron: '17 * * * *'
   # Any Hunter implementation/workflow/test change must automatically start
@@ -40,6 +45,10 @@ jobs:
           git fetch origin main
           git checkout --detach origin/main
           python -m scripts.hunter_runtime_gate discovery
+        env:
+          # The stale watchdog has already observed discovery older than its
+          # 70-minute limit; do not let the 90-minute Vultr skip delay backup.
+          HUNTER_GATE_TRIGGER_SOURCE: ${{ inputs.trigger_source || github.event_name }}
   discovery:
     if: ${{ needs.runtime.outputs.run == 'true' }}
     needs: runtime
