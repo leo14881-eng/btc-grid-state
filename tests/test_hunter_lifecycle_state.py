@@ -56,6 +56,13 @@ class PersistentProtectionTests(unittest.TestCase):
   self.assertEqual(h.liquidation(p,b,NOW)['status'],'UNKNOWN')
   b=book(103,NOW);b['symbol']='PENDLEUSDT'
   self.assertEqual(h.liquidation(p,b,NOW)['status'],'UNKNOWN')
+ def test_arm_uses_average_unit_cost_entry(self):
+  # 10 + 20 units for 2000 USDT: unit cost 66.67. At 68.5 the raw return is
+  # +2.75% (>= arm 2%); the old price mean (75) would have shown -8.7%.
+  p=position();p['tranches']=[{'price':100,'notional_usdt':1000,'buy_slippage_bps':0},{'price':50,'notional_usdt':1000,'buy_slippage_bps':0}]
+  r=h.protect(p,68.5,e.net_pnl(p,68.5),{'status':'SHADOW_RECEIPT_ESTIMATE','net_pnl_usdt':50.0},NOW,'g',NOW.isoformat())
+  self.assertTrue(r['armed'])
+  self.assertAlmostEqual(p['protection_lifecycle']['peak_mfe_pct'],(68.5/(2000/30)-1)*100)
  def test_different_positions_do_not_share_lifecycle(self):
   a=position();b=position();self.observe(a,103,0)
   self.assertNotIn('protection_lifecycle',b)

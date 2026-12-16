@@ -45,7 +45,8 @@ def protect(pos, price, reference_net, execution, now, generation, market_at, ar
  if not generation or not fresh(market_at,now):return dict(result,evidence_status='STALE_OR_MISSING')
  if row.get('last_generation_id')==generation or (row.get('last_observed_at_utc') and now<=dt.datetime.fromisoformat(row['last_observed_at_utc'])):return dict(result,evidence_status='DUPLICATE_OR_OLD')
  row.update(last_generation_id=generation,last_observed_at_utc=now.isoformat(),last_reference_price=price,last_reference_net_pnl_usdt=reference_net)
- n=sum(float(t['notional_usdt']) for t in pos['tranches']);entry=sum(float(t['price'])*float(t['notional_usdt']) for t in pos['tranches'])/n
+ # Average unit cost = total notional / total quantity (qty=notional/price).
+ n=sum(float(t['notional_usdt']) for t in pos['tranches']);entry=n/sum(float(t['notional_usdt'])/float(t['price']) for t in pos['tranches'])
  raw=(price/entry-1)*100;net=execution.get('net_pnl_usdt');old=row['state']
  if row['state']=='UNARMED' and raw>=arm and net is not None and net>0:
   row.update(state='ARMED',armed_at_utc=now.isoformat(),armed_generation_id=generation,armed_reference_price=price,armed_net_pnl_usdt=net,peak_reference_price=price,peak_net_pnl_usdt=net,peak_mfe_pct=raw,protected_floor_usdt=max(n*minimum/100,net-n*giveback/100),capital_basis=n,historical_arm_status='LIVE_SAMPLED_SHADOW_OBSERVATION')

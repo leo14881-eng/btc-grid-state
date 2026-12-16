@@ -361,13 +361,27 @@ def decision(c,scan,liq,supply,kind="ENTRY",pos=None,p=None):
   return "ADD",["MATERIAL_BETTER_THAN_LAST_TRANCHE","THESIS_REVALIDATED"]+fresh_reasons+recovery_reasons+[f"LAST_TRANCHE_IMPROVEMENT_{improvement:.2f}PCT",f"REQUIRED_IMPROVEMENT_{required:.2f}PCT"],e
  return ("BUY" if kind=="ENTRY" else "HOLD"),["FULL_EVIDENCE_VALIDATED"],e
 def weighted_entry(pos):
- n=sum(t["notional_usdt"] for t in pos["tranches"]);return sum(t["price"]*t["notional_usdt"] for t in pos["tranches"])/n
+ # Average cost per unit: total USDT spent / total units bought (qty=notional/price).
+ # A notional-weighted mean of prices overstates cost when later tranches are cheaper.
+ n=sum(t["notional_usdt"] for t in pos["tranches"]);return n/sum(t["notional_usdt"]/t["price"] for t in pos["tranches"])
 def total_notional(pos):return sum(t["notional_usdt"] for t in pos["tranches"])
 def raw_return(pos,p):return (p/weighted_entry(pos)-1)*100
 def net_pnl(pos,p):
  fee=pos.get('execution_fee_bps',FEE_BPS)
  qty=sum(t["notional_usdt"]/(t["price"]*(1+(t.get("buy_slippage_bps",0)+fee)/10000)) for t in pos["tranches"])
  return qty*p*(1-fee/10000)-total_notional(pos)
+# Conservative full-exit haircut when no executable book estimate exists: the
+# existing maximum acceptable slippage (C["MAX_SLIP_BPS"], 75 bps) exceeds the
+# half-spread allowed at entry (C["MAX_SPREAD_BPS"]/2, 25 bps). Applied to the
+# reference price before the sell fee, on the same tranche quantity as net_pnl.
+EXIT_CONSERVATIVE_SLIPPAGE_BPS=MAX_SLIP_BPS
+def executable_exit_pnl(pos,p,execution=None):
+ """Net PnL used by every profit-only exit: the full-quantity shadow receipt
+ estimate when available (as PROFIT_PROTECTION), else reference price minus
+ a conservative spread/slippage haircut. Returns (pnl, basis_label)."""
+ if (execution or {}).get('status')=='SHADOW_RECEIPT_ESTIMATE' and finite(execution.get('net_pnl_usdt')) is not None:
+  return execution['net_pnl_usdt'],'FULL_QUANTITY_SHADOW_RECEIPT_COST_ESTIMATE'
+ return net_pnl(pos,p*(1-EXIT_CONSERVATIVE_SLIPPAGE_BPS/10000)),'REFERENCE_PRICE_MINUS_CONSERVATIVE_SLIPPAGE'
 def scenario_returns(pos,p):
  out={}
  for n in range(1,len(pos.get("tranches",[]))+1):
@@ -933,12 +947,17 @@ def manage_existing_positions(state,scan,review,liq,supply,now,btc=None,capital_
   elif protection["exit"] and execution.get('net_pnl_usdt',0)>0:
    pnl=execution['net_pnl_usdt'];exit_reason="PROFIT_PROTECTION";exit_reasons=["PERSISTED_PROFIT_PROTECTION","GIVEBACK_OR_PROTECTED_FLOOR","FULL_QUANTITY_SHADOW_RECEIPT_COST_ESTIMATE"]
   elif health=="THESIS_INVALIDATED":
-   if pnl>0:exit_reason="PROFIT_STAGNATION" if pos.get("mfe_pct",0)<TARGET else "THESIS_INVALIDATED_PROFIT_EXIT";exit_reasons=["THESIS_INVALIDATED","NET_PROFIT_AVAILABLE"]
-   else:record(state,pos,"HOLD",now,["LOSS_RECOVERY","NO_MECHANICAL_LOSS_EXIT"],e,p)
+   # Same executable-net basis as PROFIT_PROTECTION (see executable_exit_pnl).
+   exit_pnl,exit_basis=executable_exit_pnl(pos,p,execution)
+   if exit_pnl>0:pnl=exit_pnl;exit_reason="PROFIT_STAGNATION" if pos.get("mfe_pct",0)<TARGET else "THESIS_INVALIDATED_PROFIT_EXIT";exit_reasons=["THESIS_INVALIDATED","NET_PROFIT_AVAILABLE",exit_basis]
+   else:record(state,pos,"HOLD",now,["LOSS_RECOVERY","NO_MECHANICAL_LOSS_EXIT",exit_basis],e,p)
   elif raw>=TARGET and signal_fresh:
    r1=e.get("btc_rel_1h");r4=e.get("btc_rel_4h");accel=e.get("rel_accel");runner=r1 is not None and r4 is not None and accel is not None and r1>0 and r4>0 and accel>0
    if runner:record(state,pos,"HOLD",now,["PROFIT_TARGET_REACHED_BUT_RELATIVE_MOMENTUM_STILL_STRONG","RUNNER_MODE"],e,p)
-   else:exit_reason="PROFIT_REVIEW_MOMENTUM_FADED";exit_reasons=["PROFIT_TARGET_REACHED","RELATIVE_MOMENTUM_NOT_STRONG_ENOUGH_TO_RUN"]
+   else:
+    exit_pnl,exit_basis=executable_exit_pnl(pos,p,execution)
+    if exit_pnl>0:pnl=exit_pnl;exit_reason="PROFIT_REVIEW_MOMENTUM_FADED";exit_reasons=["PROFIT_TARGET_REACHED","RELATIVE_MOMENTUM_NOT_STRONG_ENOUGH_TO_RUN",exit_basis]
+    else:record(state,pos,"HOLD",now,["PROFIT_REVIEW_BLOCKED_EXECUTABLE_NET_NONPOSITIVE",exit_basis],e,p)
   if exit_reason and scan.get('as_of_utc') and not lifecycle.fresh(scan['as_of_utc'],now):
    record(state,pos,'HOLD',now,['EXIT_MARKET_EVIDENCE_STALE'],e,p);exit_reason=None
   if exit_reason and venue_packet:

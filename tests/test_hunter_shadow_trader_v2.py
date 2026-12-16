@@ -149,6 +149,48 @@ class V2CapitalDecisionTests(unittest.TestCase):
    self.assertNotIn("last_health_generation_id",p)  # stale signal is not consumed
   # A stale BOOK cannot create a liquidity hard exit.
   p={};self.assertEqual(position_health(p,dict(base,bid_depth_2pct_usdt=10,book_observed_at_utc=stale),now)[0],"EVIDENCE_PENDING")
+ def test_weighted_entry_is_average_unit_cost(self):
+  p={"tranches":[{"price":100,"notional_usdt":1000},{"price":50,"notional_usdt":1000}]}
+  # 10 + 20 units for 2000 USDT -> 66.67, not the price mean 75.
+  self.assertAlmostEqual(weighted_entry(p),2000/30)
+  self.assertAlmostEqual(eng.raw_return(p,2000/30),0)
+  self.assertAlmostEqual(weighted_entry({"tranches":[{"price":80,"notional_usdt":3000}]}),80)
+ def test_profit_only_exits_use_executable_net_not_reference_net(self):
+  p={"tranches":[{"price":100,"notional_usdt":1000,"buy_slippage_bps":0}],"execution_fee_bps":10}
+  ref=eng.net_pnl(p,100.5)
+  self.assertGreater(ref,0)
+  pnl,basis=eng.executable_exit_pnl(p,100.5,{"status":"SHADOW_RECEIPT_ESTIMATE","net_pnl_usdt":-1.5})
+  self.assertEqual((pnl,basis),(-1.5,"FULL_QUANTITY_SHADOW_RECEIPT_COST_ESTIMATE"))
+  pnl,basis=eng.executable_exit_pnl(p,100.5,{"status":"UNKNOWN","net_pnl_usdt":None})
+  self.assertEqual(basis,"REFERENCE_PRICE_MINUS_CONSERVATIVE_SLIPPAGE")
+  self.assertLess(pnl,0)  # +0.5% reference gain does not survive fees + 75 bps haircut
+  self.assertAlmostEqual(pnl,eng.net_pnl(p,100.5*(1-eng.MAX_SLIP_BPS/10000)))
+ def test_thesis_invalidated_exit_holds_when_executable_net_nonpositive(self):
+  import datetime as dt
+  from unittest.mock import patch
+  now=dt.datetime.now(dt.timezone.utc)
+  pos={"shadow_id":"X1","asset":"X","opened_at_utc":(now-dt.timedelta(hours=5)).isoformat(),"tranches":[{"price":100,"notional_usdt":1000,"buy_slippage_bps":0}],"mfe_pct":1,"mae_pct":0}
+  state={"open_positions":[pos],"closed_positions":[],"events":[],"decisions":[],"systemic_risk":{"level":"NORMAL"}}
+  scan={"coins":{"X":{"reference_price":100.5},"BTC":{"reference_price":1}},"as_of_utc":now.isoformat(),"generation_id":"g"}
+  thin={"status":"SHADOW_RECEIPT_ESTIMATE","net_pnl_usdt":-2.0}
+  with patch.object(eng,"position_health",return_value=("THESIS_INVALIDATED",["SCORE_WEAK","SIGNALS_WEAK"])), \
+       patch.object(eng.lifecycle,"liquidation",return_value=thin), \
+       patch.object(eng,"decision",return_value=("HOLD",[],{})), \
+       patch.object(eng,"risk_blocks_new",return_value=False,create=True), \
+       patch.object(eng.lifecycle,"recovery"):
+   eng.manage_existing_positions(state,scan,{"candidates":[]},{},{},now)
+  self.assertEqual(len(state["open_positions"]),1)
+  self.assertIn("LOSS_RECOVERY",state["decisions"][-1]["reasons"])
+  thin["net_pnl_usdt"]=3.0
+  with patch.object(eng,"position_health",return_value=("THESIS_INVALIDATED",["SCORE_WEAK","SIGNALS_WEAK"])), \
+       patch.object(eng.lifecycle,"liquidation",return_value=thin), \
+       patch.object(eng,"decision",return_value=("HOLD",[],{})), \
+       patch.object(eng,"risk_blocks_new",return_value=False,create=True), \
+       patch.object(eng.lifecycle,"recovery"), patch.object(eng,"refresh_post_exit_status"), \
+       patch.object(eng,"update_loss_exit_guard"), patch.object(eng,"register_exit_for_reentry"), patch.object(eng,"exit_analysis",return_value={}):
+   eng.manage_existing_positions(state,scan,{"candidates":[]},{},{},now)
+  self.assertEqual(state["closed_positions"][-1]["exit_reason"],"PROFIT_STAGNATION")
+  self.assertEqual(state["closed_positions"][-1]["net_pnl_usdt"],3.0)
  def test_legacy_reset_breakout_without_source_evidence_is_unknown(self):
   state={"reentry_registry":{"X":{"last_exit_price":100,"post_exit_low":100,"reset_seen":False,"state":"POST_EXIT_OBSERVATION"}}}
   c={"asset":"X","signal":{"independent_signal_count":3,"btc_relative_1h_pct":2,"btc_relative_4h_pct":3,"relative_acceleration_pct":1}}
