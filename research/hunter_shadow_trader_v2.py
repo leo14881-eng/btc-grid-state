@@ -670,15 +670,17 @@ def position_health(pos,e,now=None,systemic_level="NORMAL",confirmed_systemic_sh
  # after several consecutive multi-factor weak observations.
  old_state=pos.get('health_state')
  meta=e.get('signal_evidence') or {}
- # Stale/old SIGNAL evidence only defers the signal-decay (weak) assessment.
+ # Stale SIGNAL evidence only defers the signal-decay (weak) assessment.
  # Hard invalidation reads the fresh order book and fatal supply/identity
  # flags, so it is checked first (as it already was for absent signal meta).
+ # An out-of-order (not newer) packet is a replay: it must never overwrite
+ # newer health, so it still returns pending before any check.
  signal_pending=None
  previous=pos.get('last_health_observed_at_utc')
  if meta and not fresh(meta.get('observed_at_utc'),now or dt.datetime.now(dt.timezone.utc)):
   signal_pending=['SIGNAL_EVIDENCE_MISSING_OR_STALE']
  elif meta and previous and parse(meta['observed_at_utc'])<=parse(previous):
-  signal_pending=['SIGNAL_EVIDENCE_NOT_NEWER']
+  return 'EVIDENCE_PENDING',['SIGNAL_EVIDENCE_NOT_NEWER']
  hard=[]
  if e.get("supply_confirmed_major_risk"):hard.append("CONFIRMED_MAJOR_NEAR_TERM_SUPPLY_RISK")
  for b in e.get("blockers") or []:
