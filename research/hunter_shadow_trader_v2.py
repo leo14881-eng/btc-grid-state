@@ -720,7 +720,7 @@ def update_loss_exit_guard(state,pnl,reason,now,released_notional=0.0):
 
 def register_exit_for_reentry(state,pos,p,reason,now,candidate=None,scan=None,book=None):
  reg=state.setdefault("reentry_registry",{})
- pnl=round(float(pos.get("net_pnl_usdt") or 0),2);risk_lock=bool(pnl<0 or reason=="HARD_INVALIDATION")
+ pnl=round(float(pos.get("net_pnl_usdt") or 0),2);risk_lock=reentry.risk_locked({"last_exit_pnl_usdt":pnl,"last_exit_reason":reason})
  reg[pos["asset"]]={"last_exit_at_utc":now.isoformat(),"last_exit_price":p,"last_exit_reason":reason,
   "last_exit_pnl_usdt":pnl,"post_exit_low":p,"reset_seen":False,"state":"POST_EXIT_OBSERVATION",
   "risk_lock":risk_lock,"risk_lock_observation_id":((state.get("systemic_risk") or {}).get("last_observation_id"))}
@@ -745,6 +745,9 @@ def compact_closed_history(state):
    if key in x:archive[-1][key]=x[key]
   archive[-1]["post_exit_evaluation"]=x.get("post_exit_evaluation")
   archive[-1]["post_exit_observation"]=x.get("post_exit_observation")
+  # reentry.restore_context needs the original basis/venue/cause of the exit.
+  # Without it the asset is permanently EXIT_CONTEXT_MISSING after compaction.
+  archive[-1].update(reentry.archive_exit_context(x))
  state["closed_positions"]=[x for x in closed if id(x) not in ids]
  # Keep a compact permanent ledger in the authoritative state; no 5-minute scan needs full old position blobs.
  if len(archive)>5000:state["closed_trade_archive"]=archive[-5000:]

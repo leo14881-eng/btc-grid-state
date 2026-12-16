@@ -234,6 +234,106 @@ class ReentryTests(unittest.TestCase):
         self.assertTrue(self.run_observation(2, 100.2)[0])
         self.assertEqual(pos, before)
 
+    def _archive_only(self, reason, pnl, **extra):
+        """Legacy archive row as written before 2026-12-16 (no tranches)."""
+        row = self.state['reentry_registry']['X']
+        row.pop('reentry_context')
+        row.update(last_exit_reason=reason, last_exit_pnl_usdt=pnl, risk_lock=False)
+        self.state['closed_trade_archive'] = [dict({'asset': 'X', 'closed_at_utc': row['last_exit_at_utc'],
+            'exit_reason': reason, 'net_pnl_usdt': pnl, 'observation_complete': True}, **extra)]
+
+    def test_compaction_keeps_restore_context_fields(self):
+        pos = copy.deepcopy(self.pos)
+        pos.update(closed_at_utc=self.start.isoformat(), exit_reason='PROFIT_PROTECTION', execution_venue='BINANCE_SPOT',
+                   market_symbol='XUSDT', market_type='spot',
+                   health_reasons=['SCORE_WEAK'], tranches=[{'price': 90, 'notional_usdt': 1000, 'buy_slippage_bps': 10,
+                                                            'at': 'x', 'signal_evidence_id': 'big'}])
+        self.state['closed_positions'] = [pos]+[{'asset': 'Y%d' % i} for i in range(eng.MAX_CLOSED_HOT)]
+        with patch.object(eng, 'observation_complete', side_effect=lambda x: x is pos):
+            eng.compact_closed_history(self.state)
+        archived = self.state['closed_trade_archive'][-1]
+        self.assertEqual(archived['tranches'], [{'price': 90, 'notional_usdt': 1000, 'buy_slippage_bps': 10, 'at': 'x'}])
+        self.assertEqual((archived['execution_venue'], archived['health_reasons']), ('BINANCE_SPOT', ['SCORE_WEAK']))
+        self.state['reentry_registry']['X'].pop('reentry_context')
+        self.assertFalse(self.run_observation(1, 100.1)[0])
+        self.assertEqual(self.state['reentry_registry']['X']['reentry_context']['provenance'], 'EXISTING_CLOSED_POSITION_READ_ONLY')
+        self.assertTrue(self.run_observation(2, 100.2)[0])
+
+    def test_legacy_archive_without_tranches_basis_free_reason_recovers(self):
+        self._archive_only('PROFIT_STAGNATION', 12.0)
+        self.assertFalse(self.run_observation(1, 100.1)[0])
+        context = self.state['reentry_registry']['X']['reentry_context']
+        self.assertEqual((context['provenance'], context['original_basis']), ('LEGACY_ARCHIVE_WITHOUT_TRANCHES', 'UNKNOWN'))
+        self.assertNotIn('EXIT_CONTEXT_MISSING', self.state['reentry_registry']['X']['last_reassessment']['reason'])
+        self.assertTrue(self.run_observation(2, 100.2)[0])
+
+    def test_legacy_pp_without_floor_requires_full_reassessment(self):
+        self._archive_only('PROFIT_PROTECTION', 5.0)
+        self.assertFalse(self.run_observation(1, 102)[0])
+        self.assertFalse(self.run_observation(2, 101)[0])  # trajectory still required
+        self.assertTrue(self.run_observation(3, 101.5)[0])
+        self.assertEqual(self.state['reentry_registry']['X']['legacy_protection_clearance'],
+                         'NO_PERSISTED_FLOOR_FULL_REASSESSMENT_REQUIRED')
+
+    def test_legacy_pp_with_floor_but_no_basis_stays_fail_closed(self):
+        self._archive_only('PROFIT_PROTECTION', 5.0, protection_lifecycle={'protected_floor_usdt': 90})
+        self.run_observation(1, 100.1)
+        ok, reasons = self.run_observation(2, 100.2)
+        self.assertFalse(ok)
+        self.assertIn('EXIT_BASIS_EXECUTION_UNKNOWN', reasons)
+
+    def test_legacy_pp_basis_rebuilt_from_exit_execution_estimate(self):
+        book = {'fetched_at': self.start.isoformat(), 'exchange': 'binance', 'market': 'spot', 'symbol': 'XUSDT',
+                'price_unit': 'USDT', 'quantity_unit': 'BASE', 'bids': [[100, 10000]], 'asks': [[100.02, 10000]]}
+        original = {'asset': 'X', 'tranches': [{'price': 90, 'notional_usdt': 600, 'buy_slippage_bps': 10},
+                                               {'price': 95, 'notional_usdt': 400, 'buy_slippage_bps': 3}]}
+        estimate = eng.lifecycle.liquidation(original, book, self.start, eng.FEE_BPS)
+        self._archive_only('PROFIT_PROTECTION', 5.0, exit_execution_estimate=estimate,
+                           protection_lifecycle={'protected_floor_usdt': 10**6})
+        self.run_observation(1, 100.1)
+        context = self.state['reentry_registry']['X']['reentry_context']
+        rebuilt = eng.lifecycle.liquidation(context['position'], book, self.start, eng.FEE_BPS)
+        self.assertAlmostEqual(rebuilt['net_pnl_usdt'], estimate['net_pnl_usdt'], places=9)
+        self.assertIn('ORIGINAL_PROTECTION_STILL_BREACHED_AFTER_COSTS', self.run_observation(2, 100.2)[1])
+
+    def test_legacy_hard_exit_unknown_cause_needs_all_cause_clearance(self):
+        self._archive_only('HARD_INVALIDATION', -12.0)
+        def attempt(n, identity):
+            c, scan, liq, supply = self.inputs(n, 100+n/10)
+            self.state['systemic_risk'] = {'level': 'NORMAL', 'last_observation_id': 'new'+str(n),
+                                          'last_observed_at_utc': scan['as_of_utc']}
+            supply.update(scan_generation_id=scan['generation_id'])
+            supply['assets']['X'].update(source='https://x', verified_at_utc=scan['as_of_utc'])
+            ident = {'scan_generation_id': scan['generation_id'], 'as_of_utc': scan['as_of_utc'],
+                     'assets': {'X': dict({'capital_identity_pass': True, 'blockers': []}, **identity(scan['as_of_utc']))}}
+            return eng.reentry_allowed(self.state, c, 100+n/10, scan, liq, supply, self.start+dt.timedelta(minutes=n), ident)
+        ok, reasons = attempt(1, lambda at: {})
+        self.assertFalse(ok)
+        self.assertIn('LEGACY_UNKNOWN_CAUSE_CONTRACT_IDENTITY_UNCORROBORATED', reasons)
+        self.assertTrue(self.state['reentry_registry']['X']['risk_lock'] is False)  # stored value untouched
+        def corroborated(at):
+            return {'identity_status': 'THIRD_PARTY_CORROBORATED', 'contract_evidence': {'contract_verified': True,
+                'official': {'platform': 'eth', 'contract_address': '0xabc', 'exchange_pair': 'XUSDT',
+                             'official_contract_source': 'https://o', 'verified_at_utc': at},
+                'independent': {'platforms': {'eth': '0xABC'}, 'source_url': 'https://i', 'contract_as_of_utc': at}}}
+        self.assertFalse(attempt(2, corroborated)[0])  # first ordered observation
+        ok, reasons = attempt(3, corroborated)
+        self.assertTrue(ok, reasons)
+
+    def test_registry_risk_lock_is_recomputed_not_trusted(self):
+        from research import hunter_reentry as reentry
+        self.assertTrue(reentry.risk_locked({'risk_lock': False, 'last_exit_pnl_usdt': -0.01}))
+        self.assertTrue(reentry.risk_locked({'risk_lock': False, 'last_exit_reason': 'HARD_INVALIDATION'}))
+        self.assertTrue(reentry.risk_locked({'risk_lock': True, 'last_exit_pnl_usdt': 5}))
+        self.assertFalse(reentry.risk_locked({'risk_lock': False, 'last_exit_pnl_usdt': 5,
+                                              'last_exit_reason': 'PROFIT_STAGNATION'}))
+        # A stale False on a losing exit no longer bypasses the NORMAL-market lock.
+        self.state['reentry_registry']['X'].update(last_exit_pnl_usdt=-3, risk_lock=False)
+        self.run_observation(1, 100.1)
+        ok, reasons = self.run_observation(2, 100.2)
+        self.assertFalse(ok)
+        self.assertIn('NORMAL_POST_EXIT_MARKET_EVIDENCE_REQUIRED', reasons)
+
     def test_cleared_liquidity_hard_exit_and_identity_clearance(self):
         for cause in ('CATASTROPHIC_DEPTH',):
             self.state['systemic_risk'] = {'last_observation_id': 'exit'}

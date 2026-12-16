@@ -28,6 +28,15 @@ def buy_annotation(engine, state, context=None, now=None):
     return release.annotation(engine, state, context, now or dt.datetime.now(dt.timezone.utc))
 
 
+def risk_locked(row):
+    """Loss or hard-exit lock, recomputed from the registry's own exit facts.
+    A stored risk_lock can be absent/False on pre-lock legacy rows; it may add
+    a lock but never remove one implied by the recorded PnL or reason."""
+    pnl = number((row or {}).get('last_exit_pnl_usdt'))
+    return bool((row or {}).get('risk_lock') or (pnl is not None and pnl < 0)
+                or (row or {}).get('last_exit_reason') == 'HARD_INVALIDATION')
+
+
 def audit(state, asset):
     row = (state.get('reentry_registry') or {}).get(asset) or {}
     return copy.deepcopy({k: row[k] for k in ('last_exit_reason', 'risk_lock', 'state',
@@ -109,6 +118,32 @@ def book_hash(book):
                    for side in ('bids', 'asks')})
 
 
+ARCHIVE_POSITION_KEYS = ('execution_venue', 'market_symbol', 'market_type', 'execution_fee_bps',
+                         'health_reasons', 'last_health_generation_id')
+ARCHIVE_TRANCHE_KEYS = ('at', 'price', 'notional_usdt', 'buy_slippage_bps')
+# Exit reasons whose clearance never reads the old basis (tranches/floor):
+# only asset/venue identity, fresh evidence, STRONG health and trajectory.
+BASIS_FREE_EXIT_REASONS = ('PROFIT_STAGNATION', 'THESIS_INVALIDATED_PROFIT_EXIT', 'PROFIT_REVIEW_MOMENTUM_FADED')
+LEGACY_PROVENANCE = 'LEGACY_ARCHIVE_WITHOUT_TRANCHES'
+
+
+def archive_exit_context(pos):
+    """Minimal closed-position fields restore_context needs after compaction."""
+    out = {k: copy.deepcopy(pos[k]) for k in ARCHIVE_POSITION_KEYS if k in pos}
+    if pos.get('tranches'):
+        out['tranches'] = [{k: t[k] for k in ARCHIVE_TRANCHE_KEYS if k in t} for t in pos['tranches']]
+    return out
+
+
+def _legacy_health_reasons(pos):
+    if pos.get('health_reasons'):
+        return list(pos['health_reasons'])
+    for item in reversed(pos.get('health_transitions') or []):
+        if item.get('to') == 'HARD_INVALIDATION' and item.get('reasons'):
+            return list(item['reasons'])
+    return []
+
+
 def restore_context(row, state, asset):
     """Read existing closed trade evidence; never alter ledger or EXITED state."""
     matches = [p for p in state.get('closed_positions', []) + state.get('closed_trade_archive', [])
@@ -117,11 +152,70 @@ def restore_context(row, state, asset):
     if len(matches) != 1:
         return
     pos = matches[0]
-    if not pos.get('tranches'):
-        return
     generation = (pos.get('protection_lifecycle') or {}).get('exited_generation_id') or pos.get('last_health_generation_id')
-    capture(row, pos, None, {'generation_id': generation})
-    row['reentry_context']['provenance'] = 'EXISTING_CLOSED_POSITION_READ_ONLY'
+    if pos.get('tranches'):
+        capture(row, pos, None, {'generation_id': generation})
+        row['reentry_context']['provenance'] = 'EXISTING_CLOSED_POSITION_READ_ONLY'
+        return
+    # Pre-fix compaction dropped tranches. Rebuild only what the archive really
+    # proves (asset, venue, recorded cause); the original basis stays UNKNOWN
+    # and evaluate() applies the explicit legacy rules below to it.
+    venue = pos.get('execution_venue') or (pos.get('exit_execution_estimate') or {}).get('venue')
+    legacy = {'asset': asset, 'health_reasons': _legacy_health_reasons(pos)}
+    if venue:
+        # Spot USDT identity is what the venue-bound exit liquidation verified.
+        legacy.update(execution_venue=venue, market_symbol=asset+'USDT', market_type='spot')
+    for key in ('market_symbol', 'market_type', 'execution_fee_bps', 'protection_lifecycle'):
+        if key in pos:
+            legacy[key] = pos[key]
+    estimate = pos.get('exit_execution_estimate') or {}
+    quantity, capital, fee = (number(estimate.get(k)) for k in ('quantity', 'capital', 'fee_bps'))
+    if (estimate.get('status') == 'SHADOW_RECEIPT_ESTIMATE' and quantity and capital
+            and quantity > 0 and capital > 0 and fee is not None and 0 <= fee <= 100):
+        # One tranche with the same capital and the exact model quantity the
+        # exit liquidation used: lifecycle.liquidation() of this tranche equals
+        # liquidation() of the original tranches for any current book.
+        legacy.update(execution_fee_bps=fee, tranches=[{
+            'price': capital/(quantity*(1+fee/10000)), 'notional_usdt': capital, 'buy_slippage_bps': 0}])
+        capture(row, legacy, None, {'generation_id': generation})
+        row['reentry_context'].update(provenance='ARCHIVE_EXIT_EXECUTION_EQUIVALENT_BASIS',
+                                      original_basis='RECONSTRUCTED_FROM_EXIT_EXECUTION_ESTIMATE')
+        return
+    capture(row, legacy, None, {'generation_id': generation})
+    row['reentry_context'].update(provenance=LEGACY_PROVENANCE, original_basis='UNKNOWN')
+
+
+def legacy_unknown_cause_cleared(engine, e, supply, identity, asset, generation, now, exited):
+    """Legacy HARD exit whose cause was never archived: every possible hard
+    cause must be affirmatively cleared by current evidence (the union of the
+    per-cause rules), including corroborated contract identity, because the
+    original contract proof needed by contract_cause_cleared is gone."""
+    if e.get('spread_bps') is None or e['spread_bps'] > engine.HARD_SPREAD_BPS:
+        return 'CATASTROPHIC_SPREAD'
+    if any(e.get(k) is None or e[k] < engine.HARD_MIN_DEPTH_USDT for k in ('bid_depth_2pct_usdt', 'ask_depth_2pct_usdt')):
+        return 'CATASTROPHIC_DEPTH'
+    sr = engine.supply_for(supply or {}, asset) or {}
+    if (not sr.get('tactical_supply_risk_verified') or not sr.get('source') or engine.confirmed_supply_risk(sr)
+            or sr.get('status') not in ('FULLY_UNLOCKED', 'SCHEDULED_LOW_NEAR_TERM', 'CURRENT_SUPPLY_EFFECTIVELY_FULLY_CIRCULATING')
+            or (supply or {}).get('scan_generation_id') != generation
+            or not engine.fresh(sr.get('verified_at_utc'), now) or not time(sr.get('verified_at_utc')) > exited):
+        return 'SUPPLY_CLEARANCE_UNKNOWN'
+    ident = ((identity or {}).get('assets') or {}).get(asset) or {}
+    if ((identity or {}).get('scan_generation_id') != generation or not engine.fresh((identity or {}).get('as_of_utc'), now)
+            or not time((identity or {}).get('as_of_utc')) > exited
+            or ident.get('capital_identity_pass') is not True or ident.get('blockers')):
+        return 'IDENTITY_CLEARANCE_UNKNOWN'
+    official = (ident.get('contract_evidence') or {}).get('official') or {}
+    address = str(official.get('contract_address') or '').strip().lower()
+    # Same evidence/validity contract as contract_cause_cleared (official and
+    # independent addresses agree, pair matches, both fresh and post-exit),
+    # with the current official record standing in for the lost original.
+    surrogate = {'contract_evidence': {'contract_verified': True,
+                 'official': {'platform': official.get('platform'), 'contract_address': address}}}
+    if not address or not contract_cause_cleared('FATAL_IDENTITY_OR_CONTRACT:THIRD_PARTY_CONTRACT_MISMATCH',
+                                                 surrogate, ident, asset, now, exited):
+        return 'CONTRACT_IDENTITY_UNCORROBORATED'
+    return None
 
 
 def contract_cause_cleared(cause, original, current, asset, now, exited):
@@ -287,7 +381,8 @@ def evaluate(engine, state, candidate, price, scan, liq, supply, now, identity=N
     row.setdefault('reentry_seen_evidence_ids', []).append(meta['evidence_id'])
     row['post_exit_low'] = min(number(row.get('post_exit_low')) or price, price)
     reason = row.get('last_exit_reason')
-    if row.get('risk_lock'):
+    legacy = context.get('provenance') == LEGACY_PROVENANCE
+    if risk_locked(row):
         risk = state.get('systemic_risk') or {}
         risk_policy = getattr(engine, 'loss_freeze', None)
         cb = risk_policy.circuit_for_admission(state) if risk_policy else (state.get('circuit_breaker') or {})
@@ -299,7 +394,12 @@ def evaluate(engine, state, candidate, price, scan, liq, supply, now, identity=N
         # Fatal identity/supply clearance needs explicit verified current review,
         # not omission of the old blocker. Unknown/manual reasons stay locked.
         original = context.get('health_reasons') or []
-        if reason != 'HARD_INVALIDATION' or not original:
+        if reason == 'HARD_INVALIDATION' and not original and legacy:
+            # Unlock path for archives that lost the cause: all causes at once.
+            blocked = legacy_unknown_cause_cleared(engine, e, supply, identity, candidate['asset'], generation, now, exited)
+            if blocked:
+                return deny('REENTRY_REASON_UNRESOLVED', 'LEGACY_UNKNOWN_CAUSE_' + blocked)
+        elif reason != 'HARD_INVALIDATION' or not original:
             return deny('REENTRY_REASON_UNRESOLVED', 'ORIGINAL_RISK_CAUSE_CLEARANCE_UNKNOWN')
         for cause in original:
             if cause in ('CATASTROPHIC_SPREAD', 'CATASTROPHIC_DEPTH'):
@@ -327,7 +427,14 @@ def evaluate(engine, state, candidate, price, scan, liq, supply, now, identity=N
                 return deny('REENTRY_REASON_UNRESOLVED', 'ORIGINAL_RISK_CAUSE_CLEARANCE_UNKNOWN')
     if health != 'STRONG':
         return deny('REENTRY_REASON_UNRESOLVED', 'CURRENT_HEALTH_' + health, False)
-    if reason == 'PROFIT_PROTECTION':
+    if reason == 'PROFIT_PROTECTION' and legacy and 'protection_lifecycle' not in old_pos:
+        # Pre-lifecycle legacy exit: no floor was ever persisted, so the PP cause
+        # is unevaluable rather than unresolved. Explicit unlock path: treat it
+        # like a new asset that still must pass every check above (fresh
+        # post-exit evidence, STRONG health) and the ordered trajectory below,
+        # then every current BUY gate. Never used when a floor exists.
+        row['legacy_protection_clearance'] = 'NO_PERSISTED_FLOOR_FULL_REASSESSMENT_REQUIRED'
+    elif reason == 'PROFIT_PROTECTION':
         if execution.get('status') != 'SHADOW_RECEIPT_ESTIMATE':
             return deny('REENTRY_UNKNOWN', 'EXIT_BASIS_EXECUTION_UNKNOWN')
         floor = number((old_pos.get('protection_lifecycle') or {}).get('protected_floor_usdt'))
