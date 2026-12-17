@@ -2,13 +2,6 @@
   "schema": "hunter_shadow_v2_overfilter_guard_v1",
   "cycles": [
     {
-      "at_utc": "2026-12-14T05:06:17.090984+00:00",
-      "generation_id": "20261214T050212319539Z",
-      "buys": 0,
-      "safe_misses": [],
-      "risk_blocked": false
-    },
-    {
       "at_utc": "2026-12-14T06:51:06.542170+00:00",
       "generation_id": "20261214T064422533352Z",
       "buys": 0,
@@ -121,15 +114,70 @@
         }
       ],
       "risk_blocked": false
+    },
+    {
+      "at_utc": "2026-12-17T19:37:09.720526+00:00",
+      "generation_id": "20261217T192904089283Z",
+      "buys": 0,
+      "safe_misses": [
+        {
+          "asset": "KERNEL",
+          "change_24h_pct": 8.831,
+          "reasons": [
+            "SCORE_WEAK"
+          ],
+          "estimated_rr": 1.777
+        },
+        {
+          "asset": "SYRUP",
+          "change_24h_pct": 8.507,
+          "reasons": [
+            "SCORE_WEAK"
+          ],
+          "estimated_rr": 1.674
+        },
+        {
+          "asset": "IOTA",
+          "change_24h_pct": 8.678,
+          "reasons": [
+            "SCORE_WEAK"
+          ],
+          "estimated_rr": 1.734
+        },
+        {
+          "asset": "KAITO",
+          "change_24h_pct": 11.255,
+          "reasons": [
+            "SCORE_WEAK"
+          ],
+          "estimated_rr": 1.74
+        },
+        {
+          "asset": "OGN",
+          "change_24h_pct": 8.653,
+          "reasons": [
+            "SCORE_WEAK",
+            "INSUFFICIENT_INDEPENDENT_SIGNALS",
+            "BTC_RELATIVE_WEAK"
+          ],
+          "estimated_rr": 1.715
+        }
+      ],
+      "risk_blocked": false
     }
   ],
-  "status": "NORMAL",
-  "as_of_utc": "2026-12-17T14:28:06.410202+00:00",
+  "status": "OVER_FILTERING",
+  "as_of_utc": "2026-12-17T19:37:09.720526+00:00",
   "consecutive_zero_buy_cycles": 12,
   "recent_safe_missed_assets": [
-    "RAY"
+    "IOTA",
+    "KAITO",
+    "KERNEL",
+    "OGN",
+    "RAY",
+    "SYRUP"
   ],
-  "optimizer_action": "NONE",
+  "optimizer_action": "RELAX_ONE_SHADOW_DIMENSION_AND_AB_TEST",
   "live_capital_rules_changed": false,
   "capital_authority": "NONE_SHADOW_ONLY"
 }
