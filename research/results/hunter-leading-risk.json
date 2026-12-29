@@ -1,20 +1,20 @@
 {
   "schema": "hunter_leading_risk_state_v1",
-  "updated_at_utc": "2026-12-29T18:59:57.815921+00:00",
+  "updated_at_utc": "2026-12-29T20:50:58.011338+00:00",
   "current": {
     "level": "NORMAL",
     "raw_level": "NORMAL",
-    "score": 0,
+    "score": 10,
     "groups": {
       "breadth": false,
       "relative": false,
       "liquidity": false,
       "btc_structure": false,
       "leverage": false,
-      "stablecoin": false
+      "stablecoin": true
     },
     "reasons": [
-      "LEADING_EVIDENCE_NORMAL"
+      "LEADING_STABLECOIN_DETERIORATION"
     ],
     "candidate_level": null,
     "candidate_count": 0,
@@ -22,59 +22,59 @@
     "recovery_observations": 0,
     "last_recovery_counted_at_utc": null,
     "last_transition_observation_at_utc": "2026-12-29T11:22:07.477704+00:00",
-    "last_observation_id": "b912daa095b3fd64f7a2e3ae1580d00cb098cdf61f88969ae1956d2c66137065",
-    "updated_at_utc": "2026-12-29T18:59:57.815921+00:00",
+    "last_observation_id": "b035d5adab5f1bed8368fdcce315987495a58afd78b7939b9b111b82ca775335",
+    "updated_at_utc": "2026-12-29T20:50:58.011338+00:00",
     "evidence": {
       "schema": "hunter_leading_risk_evidence_v1",
-      "observed_at_utc": "2026-12-29T18:59:57.815921+00:00",
-      "observation_id": "b912daa095b3fd64f7a2e3ae1580d00cb098cdf61f88969ae1956d2c66137065",
+      "observed_at_utc": "2026-12-29T20:50:58.011338+00:00",
+      "observation_id": "b035d5adab5f1bed8368fdcce315987495a58afd78b7939b9b111b82ca775335",
       "breadth": {
         "sample_count": 735,
-        "negative_fraction": 0.498,
-        "loss_5pct_fraction": 0.1129,
-        "negative_acceleration": 0.14285918367346934
+        "negative_fraction": 0.4993,
+        "loss_5pct_fraction": 0.117,
+        "negative_acceleration": 0.0013197278911564747
       },
       "relative": {
         "sample_1h": 247,
-        "negative_1h_fraction": 0.2834,
+        "negative_1h_fraction": 0.3401,
         "sample_4h": 247,
-        "negative_4h_fraction": 0.3684,
-        "negative_1h_acceleration": -0.1338991902834008
+        "negative_4h_fraction": 0.417,
+        "negative_1h_acceleration": 0.05668097165991903
       },
       "liquidity": {
         "sample_count": 80,
-        "median_spread_bps": 14.9205,
-        "median_bid_depth_usdt": 35859.875,
-        "median_book_imbalance": 0.09395941551644539,
-        "spread_acceleration_bps": -0.16249999999999964,
-        "bid_depth_change_pct": -0.7715
+        "median_spread_bps": 17.142,
+        "median_bid_depth_usdt": 33748.665,
+        "median_book_imbalance": 0.12041212245891292,
+        "spread_acceleration_bps": 2.221499999999999,
+        "bid_depth_change_pct": -5.8874
       },
       "leverage": {
         "source": "OKX_PUBLIC",
-        "open_interest": 3406437.950000015,
-        "funding_rate": 9.47284553538e-05,
-        "basis_pct": -0.05233,
-        "open_interest_change_pct": -0.7839
+        "open_interest": 3414141.9900000147,
+        "funding_rate": 9.17817951829e-05,
+        "basis_pct": -0.03878,
+        "open_interest_change_pct": 0.2262
       },
       "leverage_fetch_error": null,
       "btc_structure": {
-        "return_5m_pct": 0.1583,
-        "return_15m_pct": 0.1341,
-        "return_1h_pct": -0.2486,
-        "last_completed_close_utc": "2026-12-29T18:54:59.999000+00:00"
+        "return_5m_pct": -0.0098,
+        "return_15m_pct": 0.0431,
+        "return_1h_pct": 0.4057,
+        "last_completed_close_utc": "2026-12-29T20:49:59.999000+00:00"
       },
       "stablecoins": {
         "prices": {
-          "USDCUSDT": 1.00089,
-          "FDUSDUSDT": 0.9976,
-          "TUSDUSDT": 0.9998
+          "USDCUSDT": 1.00091,
+          "FDUSDUSDT": 0.9972,
+          "TUSDUSDT": 0.9996
         },
         "deviation_pct": {
-          "USDCUSDT": 0.089,
-          "FDUSDUSDT": 0.24,
-          "TUSDUSDT": 0.02
+          "USDCUSDT": 0.091,
+          "FDUSDUSDT": 0.28,
+          "TUSDUSDT": 0.04
         },
-        "max_deviation_pct": 0.24,
+        "max_deviation_pct": 0.28,
         "fetch_error": null
       },
       "missing_or_stale": [],
@@ -85,39 +85,6 @@
     "capital_authority": "NONE_SHADOW_ONLY"
   },
   "history": [
-    {
-      "at_utc": "2026-10-17T10:52:53.271270+00:00",
-      "level": "WATCH",
-      "raw_level": "WATCH",
-      "score": 20,
-      "groups": {
-        "breadth": true,
-        "relative": false,
-        "liquidity": false,
-        "btc_structure": false,
-        "leverage": false,
-        "stablecoin": false
-      },
-      "data_uncertain": false,
-      "used_exposure_usdt": 11000.0,
-      "shadow_derisk": {
-        "A_GENTLE": {
-          "target_fraction": 1.0,
-          "target_exposure_usdt": 11000.0,
-          "counterfactual_reduction_usdt": 0.0
-        },
-        "B_BALANCED": {
-          "target_fraction": 1.0,
-          "target_exposure_usdt": 11000.0,
-          "counterfactual_reduction_usdt": 0.0
-        },
-        "C_DEFENSIVE": {
-          "target_fraction": 1.0,
-          "target_exposure_usdt": 11000.0,
-          "counterfactual_reduction_usdt": 0.0
-        }
-      }
-    },
     {
       "at_utc": "2026-10-17T10:57:59.734791+00:00",
       "level": "WATCH",
@@ -16564,6 +16531,39 @@
         "btc_structure": false,
         "leverage": false,
         "stablecoin": false
+      },
+      "data_uncertain": false,
+      "used_exposure_usdt": 14000.0,
+      "shadow_derisk": {
+        "A_GENTLE": {
+          "target_fraction": 1.0,
+          "target_exposure_usdt": 14000.0,
+          "counterfactual_reduction_usdt": 0.0
+        },
+        "B_BALANCED": {
+          "target_fraction": 1.0,
+          "target_exposure_usdt": 14000.0,
+          "counterfactual_reduction_usdt": 0.0
+        },
+        "C_DEFENSIVE": {
+          "target_fraction": 1.0,
+          "target_exposure_usdt": 14000.0,
+          "counterfactual_reduction_usdt": 0.0
+        }
+      }
+    },
+    {
+      "at_utc": "2026-12-29T20:50:58.011338+00:00",
+      "level": "NORMAL",
+      "raw_level": "NORMAL",
+      "score": 10,
+      "groups": {
+        "breadth": false,
+        "relative": false,
+        "liquidity": false,
+        "btc_structure": false,
+        "leverage": false,
+        "stablecoin": true
       },
       "data_uncertain": false,
       "used_exposure_usdt": 14000.0,
