@@ -2,13 +2,6 @@
   "schema": "hunter_shadow_v2_overfilter_guard_v1",
   "cycles": [
     {
-      "at_utc": "2026-12-28T22:55:51.137800+00:00",
-      "generation_id": "20261228T224903840996Z",
-      "buys": 0,
-      "safe_misses": [],
-      "risk_blocked": false
-    },
-    {
       "at_utc": "2026-12-29T01:55:05.901001+00:00",
       "generation_id": "20261229T015044554105Z",
       "buys": 0,
@@ -95,13 +88,41 @@
       "buys": 0,
       "safe_misses": [],
       "risk_blocked": false
+    },
+    {
+      "at_utc": "2026-12-31T02:42:58.590612+00:00",
+      "generation_id": "20261231T023840492477Z",
+      "buys": 0,
+      "safe_misses": [
+        {
+          "asset": "PHA",
+          "change_24h_pct": 8.029,
+          "reasons": [
+            "SCORE_WEAK"
+          ],
+          "estimated_rr": 1.641
+        },
+        {
+          "asset": "SYRUP",
+          "change_24h_pct": 8.514,
+          "reasons": [
+            "SCORE_WEAK",
+            "RELATIVE_MOMENTUM_DECELERATING"
+          ],
+          "estimated_rr": 1.709
+        }
+      ],
+      "risk_blocked": false
     }
   ],
-  "status": "NORMAL",
-  "as_of_utc": "2026-12-30T22:42:27.506876+00:00",
+  "status": "OVER_FILTERING",
+  "as_of_utc": "2026-12-31T02:42:58.590612+00:00",
   "consecutive_zero_buy_cycles": 12,
-  "recent_safe_missed_assets": [],
-  "optimizer_action": "NONE",
+  "recent_safe_missed_assets": [
+    "PHA",
+    "SYRUP"
+  ],
+  "optimizer_action": "RELAX_ONE_SHADOW_DIMENSION_AND_AB_TEST",
   "live_capital_rules_changed": false,
   "capital_authority": "NONE_SHADOW_ONLY"
 }
