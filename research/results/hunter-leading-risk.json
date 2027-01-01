@@ -1,80 +1,82 @@
 {
   "schema": "hunter_leading_risk_state_v1",
-  "updated_at_utc": "2027-01-01T20:46:10.392134+00:00",
+  "updated_at_utc": "2027-01-01T23:44:33.202335+00:00",
   "current": {
     "level": "NORMAL",
-    "raw_level": "NORMAL",
-    "score": 10,
+    "raw_level": "PRE_CRASH_1",
+    "score": 50,
     "groups": {
-      "breadth": false,
-      "relative": false,
+      "breadth": true,
+      "relative": true,
       "liquidity": false,
       "btc_structure": false,
       "leverage": false,
       "stablecoin": true
     },
     "reasons": [
+      "LEADING_BREADTH_DETERIORATION",
+      "LEADING_RELATIVE_DETERIORATION",
       "LEADING_STABLECOIN_DETERIORATION"
     ],
-    "candidate_level": null,
-    "candidate_count": 0,
-    "last_candidate_observation_at_utc": null,
+    "candidate_level": "PRE_CRASH_1",
+    "candidate_count": 1,
+    "last_candidate_observation_at_utc": "2027-01-01T23:44:33.202335+00:00",
     "recovery_observations": 0,
     "last_recovery_counted_at_utc": null,
     "last_transition_observation_at_utc": "2027-01-01T20:46:10.392134+00:00",
-    "last_observation_id": "f5f533da3ab03fd388a8480faa24bbcaea52a378547b8eee63ce88cacca18b97",
-    "updated_at_utc": "2027-01-01T20:46:10.392134+00:00",
+    "last_observation_id": "5085a3960db2f076a0c8bef2d496f5e4a555f2df3cabf4774198e62a279d6c7d",
+    "updated_at_utc": "2027-01-01T23:44:33.202335+00:00",
     "evidence": {
       "schema": "hunter_leading_risk_evidence_v1",
-      "observed_at_utc": "2027-01-01T20:46:10.392134+00:00",
-      "observation_id": "f5f533da3ab03fd388a8480faa24bbcaea52a378547b8eee63ce88cacca18b97",
+      "observed_at_utc": "2027-01-01T23:44:33.202335+00:00",
+      "observation_id": "5085a3960db2f076a0c8bef2d496f5e4a555f2df3cabf4774198e62a279d6c7d",
       "breadth": {
         "sample_count": 735,
-        "negative_fraction": 0.3401,
-        "loss_5pct_fraction": 0.0966,
-        "negative_acceleration": 0.0734360544217687
+        "negative_fraction": 0.7633,
+        "loss_5pct_fraction": 0.1687,
+        "negative_acceleration": 0.423165306122449
       },
       "relative": {
-        "sample_1h": 308,
-        "negative_1h_fraction": 0.2792,
-        "sample_4h": 308,
-        "negative_4h_fraction": 0.3312,
-        "negative_1h_acceleration": 2.0779220779199026e-05
+        "sample_1h": 270,
+        "negative_1h_fraction": 0.4333,
+        "sample_4h": 270,
+        "negative_4h_fraction": 0.4148,
+        "negative_1h_acceleration": 0.15413333333333334
       },
       "liquidity": {
         "sample_count": 80,
-        "median_spread_bps": 14.048,
-        "median_bid_depth_usdt": 39555.44,
-        "median_book_imbalance": 0.1043413783151679,
-        "spread_acceleration_bps": -1.1880000000000006,
-        "bid_depth_change_pct": -0.4471
+        "median_spread_bps": 14.430499999999999,
+        "median_bid_depth_usdt": 32447.465,
+        "median_book_imbalance": 0.08743100011387298,
+        "spread_acceleration_bps": 0.3824999999999985,
+        "bid_depth_change_pct": -17.9697
       },
       "leverage": {
         "source": "OKX_PUBLIC",
-        "open_interest": 3517878.470000015,
-        "funding_rate": 4.51666929204e-05,
-        "basis_pct": -0.04722,
-        "open_interest_change_pct": -0.3132
+        "open_interest": 3348666.5000000163,
+        "funding_rate": -3.68065909803e-05,
+        "basis_pct": -0.04628,
+        "open_interest_change_pct": -4.8101
       },
       "leverage_fetch_error": null,
       "btc_structure": {
-        "return_5m_pct": 0.0122,
-        "return_15m_pct": 0.0249,
-        "return_1h_pct": -0.4204,
-        "last_completed_close_utc": "2027-01-01T20:44:59.999000+00:00"
+        "return_5m_pct": 0.0671,
+        "return_15m_pct": -0.3612,
+        "return_1h_pct": -1.2809,
+        "last_completed_close_utc": "2027-01-01T23:39:59.999000+00:00"
       },
       "stablecoins": {
         "prices": {
-          "USDCUSDT": 1.00106,
-          "FDUSDUSDT": 0.9965,
+          "USDCUSDT": 1.00104,
+          "FDUSDUSDT": 0.9941,
           "TUSDUSDT": 0.9995
         },
         "deviation_pct": {
-          "USDCUSDT": 0.106,
-          "FDUSDUSDT": 0.35,
+          "USDCUSDT": 0.104,
+          "FDUSDUSDT": 0.59,
           "TUSDUSDT": 0.05
         },
-        "max_deviation_pct": 0.35,
+        "max_deviation_pct": 0.59,
         "fetch_error": null
       },
       "missing_or_stale": [],
@@ -85,39 +87,6 @@
     "capital_authority": "NONE_SHADOW_ONLY"
   },
   "history": [
-    {
-      "at_utc": "2026-10-17T14:18:17.195494+00:00",
-      "level": "WATCH",
-      "raw_level": "WATCH",
-      "score": 20,
-      "groups": {
-        "breadth": true,
-        "relative": false,
-        "liquidity": false,
-        "btc_structure": false,
-        "leverage": false,
-        "stablecoin": false
-      },
-      "data_uncertain": false,
-      "used_exposure_usdt": 11000.0,
-      "shadow_derisk": {
-        "A_GENTLE": {
-          "target_fraction": 1.0,
-          "target_exposure_usdt": 11000.0,
-          "counterfactual_reduction_usdt": 0.0
-        },
-        "B_BALANCED": {
-          "target_fraction": 1.0,
-          "target_exposure_usdt": 11000.0,
-          "counterfactual_reduction_usdt": 0.0
-        },
-        "C_DEFENSIVE": {
-          "target_fraction": 1.0,
-          "target_exposure_usdt": 11000.0,
-          "counterfactual_reduction_usdt": 0.0
-        }
-      }
-    },
     {
       "at_utc": "2026-10-17T14:30:38.631160+00:00",
       "level": "WATCH",
@@ -16560,6 +16529,39 @@
       "groups": {
         "breadth": false,
         "relative": false,
+        "liquidity": false,
+        "btc_structure": false,
+        "leverage": false,
+        "stablecoin": true
+      },
+      "data_uncertain": false,
+      "used_exposure_usdt": 14000.0,
+      "shadow_derisk": {
+        "A_GENTLE": {
+          "target_fraction": 1.0,
+          "target_exposure_usdt": 14000.0,
+          "counterfactual_reduction_usdt": 0.0
+        },
+        "B_BALANCED": {
+          "target_fraction": 1.0,
+          "target_exposure_usdt": 14000.0,
+          "counterfactual_reduction_usdt": 0.0
+        },
+        "C_DEFENSIVE": {
+          "target_fraction": 1.0,
+          "target_exposure_usdt": 14000.0,
+          "counterfactual_reduction_usdt": 0.0
+        }
+      }
+    },
+    {
+      "at_utc": "2027-01-01T23:44:33.202335+00:00",
+      "level": "NORMAL",
+      "raw_level": "PRE_CRASH_1",
+      "score": 50,
+      "groups": {
+        "breadth": true,
+        "relative": true,
         "liquidity": false,
         "btc_structure": false,
         "leverage": false,
